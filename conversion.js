@@ -1,8 +1,7 @@
 // === GA4 CUSTOM EVENTS ===
 function trackEvent(eventName, params) {
-  if (typeof gtag === 'function') {
-    gtag('event', eventName, params);
-  }
+  // consent.js only sends when the visitor granted analytics
+  if (typeof window.elTrack === 'function') window.elTrack(eventName, params);
 }
 
 // Track all CTA clicks
@@ -17,17 +16,7 @@ document.addEventListener('click', function(e) {
     trackEvent('cta_click', { cta_text: text, cta_url: href, page: window.location.pathname });
   }
 
-  if (href.startsWith('tel:')) {
-    trackEvent('phone_click', { phone: href, page: window.location.pathname });
-  }
-
-  if (href.includes('wa.me')) {
-    trackEvent('whatsapp_click', { page: window.location.pathname });
-  }
-
-  if (href.includes('hebrew-will-guide') || href.includes('elisha-law.lovable')) {
-    trackEvent('tool_launch', { tool_url: href, page: window.location.pathname });
-  }
+  // phone, WhatsApp and tool clicks are tracked in consent.js
 });
 
 // === SCROLL DEPTH TRACKING ===

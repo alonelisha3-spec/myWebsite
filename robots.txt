@@ -1,7 +1,6 @@
 User-agent: *
 Allow: /
 
-Disallow: /dashboard.html
 Disallow: /externalContent/
 Disallow: /campaign/
 Disallow: /node_modules/

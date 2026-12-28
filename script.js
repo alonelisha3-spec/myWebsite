@@ -77,7 +77,7 @@ document.querySelector('.hero-form').addEventListener('submit', async e => {
   const form = e.target;
   try {
     const res = await fetch(FORMSPREE, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
-    if (res.ok) { form.reset(); alert('תודה! נחזור אליך בהקדם.'); }
+    if (res.ok) { window.elTrack && elTrack('form_submit', { form: 'hero' }); form.reset(); alert('תודה! נחזור אליך בהקדם.'); }
     else { alert('שגיאה בשליחה, נסה שוב.'); }
   } catch { alert('שגיאה בשליחה, נסה שוב.'); }
 });
@@ -88,7 +88,7 @@ document.querySelector('.contact-form').addEventListener('submit', async e => {
   const form = e.target;
   try {
     const res = await fetch(FORMSPREE, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
-    if (res.ok) { form.reset(); alert('הודעתך התקבלה! נחזור אליך בהקדם.'); }
+    if (res.ok) { window.elTrack && elTrack('form_submit', { form: 'contact' }); form.reset(); alert('הודעתך התקבלה! נחזור אליך בהקדם.'); }
     else { alert('שגיאה בשליחה, נסה שוב.'); }
   } catch { alert('שגיאה בשליחה, נסה שוב.'); }
 });

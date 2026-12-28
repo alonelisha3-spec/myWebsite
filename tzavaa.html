@@ -1,12 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    function loadGA(){if(document.getElementById('_ga'))return;var s=document.createElement('script');s.id='_ga';s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ET42K00LTJ';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-ET42K00LTJ');}
-    if(localStorage.getItem('ck')==='y')loadGA();
-  </script>
+  <script src="consent.js" data-ga defer></script>
   <meta charset="UTF-8" />
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -384,8 +379,6 @@
   <div class="sticky"><a href="https://hebrew-will-guide.vercel.app/" target="_blank">בנה את הטיוטה שלך עכשיו</a></div>
 
   <!-- COOKIE -->
-  <div id="ckB" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#fff;border-top:2px solid var(--gold);padding:12px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.1)"><div style="max-width:600px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between"><p style="font-size:.75em;color:#555;flex:1;min-width:180px">אתר זה משתמש בעוגיות.</p><div style="display:flex;gap:6px"><button onclick="localStorage.setItem('ck','y');document.getElementById('ckB').style.display='none';loadGA()" style="padding:6px 16px;background:var(--navy);color:#fff;border:none;border-radius:5px;font-family:inherit;font-size:.78em;font-weight:600;cursor:pointer">אישור</button><button onclick="localStorage.setItem('ck','n');document.getElementById('ckB').style.display='none'" style="padding:6px 16px;background:#f5f5f0;color:#666;border:1px solid #ddd;border-radius:5px;font-family:inherit;font-size:.78em;cursor:pointer">דחייה</button></div></div></div>
-  <script>if(!localStorage.getItem('ck'))setTimeout(function(){document.getElementById('ckB').style.display='block'},1500)</script>
 
 </body>
 </html>
