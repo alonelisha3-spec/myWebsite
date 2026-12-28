@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+"""Site checks: JSON-LD parses, one H1, internal links + anchors resolve, forbidden claims absent."""
+import glob, json, re, os, sys
+FORBID = ['מאות צוואות', 'מאות לקוחות', 'מאות משפחות', 'ניסיון רב', 'רב-שנים', 'לראשונה בישראל', 'הטוב ביותר', 'המוביל', 'מספר 1',
+          'מומחה', 'תחומי התמחות', 'priceRange', 'משפחה ומשפחה', 'דיני משפחה ו']
+pages = [p for p in glob.glob('*.html') if not p.startswith(('design-', '_t'))]
+ids = {p: set(re.findall(r'\sid="([^"]+)"', open(p, encoding='utf-8').read())) for p in pages}
+bad = 0
+for p in sorted(pages):
+    s = open(p, encoding='utf-8').read()
+    probs = []
+    for b in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', s):
+        try: json.loads(b)
+        except Exception as e: probs.append(f'JSON-LD: {e}')
+    h1 = len(re.findall(r'<h1[\s>]', s))
+    if h1 != 1: probs.append(f'h1={h1}')
+    for href in re.findall(r'href="([^"]+)"', s):
+        if href.startswith(('http', 'mailto:', 'tel:', 'data:', '//')) or href == '#': continue
+        f, _, a = href.partition('#'); f = f.split('?')[0] or p
+        if not os.path.exists(f): probs.append(f'missing {href}')
+        elif a and f in ids and a not in ids[f]: probs.append(f'anchor {href}')
+    for w in FORBID:
+        if w in s: probs.append(f'forbidden "{w}"')
+    if not re.search(r'<title>[^<]{10,}</title>', s): probs.append('title')
+    if probs: bad += 1; print(p, '->', sorted(set(probs)))
+print(f'checked {len(pages)} pages, {bad} with issues')
