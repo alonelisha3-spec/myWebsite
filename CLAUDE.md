@@ -10,7 +10,8 @@ Static Hebrew RTL site for Alon Elisha Law Office, Herzliya. Plain HTML/CSS/JS, 
 ## Structure
 - New pages are generated: `python .github/site/build.py` (content in `.github/site/content.py`, home page source in `.github/site/home-source.html`, articles source `.github/site/articles-source.md`). Edit content there, then rebuild. Do not hand-edit generated pages.
 - Generated: `index.html`, service pages (`legal-counsel`, `litigation`, `debt-collection`, `contracts`, `tenders`, `energy`, `property-management`), `about`, `contact`, `articles`, the three new articles, `privacy-policy`, `terms`, `accessibility`.
-- Hand-made (older design, edit directly): `landing-tzavaah.html`, `landing-privacy.html`, `landing-yipui-koach.html`, `tzavaa.html`, `links.html`, the six older `article-*.html`.
+- The nine former old-design pages (`landing-privacy`, `landing-tzavaah`, `landing-yipui-koach` and the six older `article-*`) are also generated: their content lives in `.github/site/legacy/` (`<page>.html` fragment, `.css`, `.js.html`, `.fix.css`, titles in `meta.json`), rendered by `legacy_pages.py`. `<!-- לאימות בנבו -->` comments mark legal text waiting for Alon's check.
+- Still hand-made: `tzavaa.html`, `links.html`, `404.html`.
 - Shared: `site.css`, `site.js` (forms, map), `consent.js` (cookie consent + all tracking).
 - Checks: `python .github/site/check.py` (JSON-LD, one H1, internal links/anchors, forbidden claims).
 - Portrait: replace `img/portrait.jpg`, `img/portrait-520.webp`, `img/portrait-900.webp` (same names). Never generate or alter Alon's face.
