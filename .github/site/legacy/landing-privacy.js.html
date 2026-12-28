@@ -1,0 +1,468 @@
+<script>
+
+var D={cc:null},FS=100,BL={ecommerce:'חנות אונליין',services:'שירותים מקצועיים',health:'בריאות/רפואה',finance:'פיננסים/ביטוח',realestate:'נדל"ן',tech:'טכנולוגיה',retail:'קמעונאות',education:'חינוך',public:'גוף ציבורי',other:'אחר'};
+var SENS=['cc','bank','income','medical','genetic','bio','location','comms','opinions','sexual','ethnic','minors','criminal'];
+var SUPERSENS=['medical','genetic','bio'];
+
+function OQ(){document.getElementById('qo').classList.add('open');document.body.style.overflow='hidden';GQ(1)}
+function CQ(){document.getElementById('qo').classList.remove('open');document.body.style.overflow=''}
+function GQ(n){
+    if(n===2){if(!document.getElementById('iType').value){alert('נא לבחור סוג עסק');return}}
+    for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';
+    document.getElementById('res').className='rc';
+    document.getElementById('q'+n).className='qc a';
+    document.getElementById('qpf').style.width=({1:'10%',2:'30%',3:'55%',4:'80%'}[n]);
+    document.querySelector('.ow').scrollTo({top:0,behavior:'smooth'});
+}
+function T(e){e.classList.toggle('on')}
+function ST(e,k,v){D[k]=v;e.parentElement.querySelectorAll('.tb').forEach(function(b){b.className='tb'});e.classList.add(v?'y':'n')}
+function S(id){return[...document.querySelectorAll('#'+id+' .on')].map(function(e){return e.dataset.v})}
+
+function Q1NEXT(){
+    if(!document.getElementById('iType').value){alert('נא לבחור סוג עסק');return}
+    var url=document.getElementById('iUrl').value.trim();
+    if(url.length>=5){
+        document.getElementById('q1btn').textContent='סורק...';
+        document.getElementById('q1btn').disabled=true;
+        var done=false;
+        var timer=setTimeout(function(){
+            if(!done){done=true;document.getElementById('q1btn').textContent='המשך';document.getElementById('q1btn').disabled=false;GQ(2)}
+        },6000);
+        SCAN(function(scan){
+            if(!done){
+                done=true;clearTimeout(timer);
+                document.getElementById('q1btn').textContent='המשך';
+                document.getElementById('q1btn').disabled=false;
+                if(scan&&scan.ok&&scan.scannable!==false){
+                    window._scan=scan;
+                    SCANRESULT(scan);
+                }else{GQ(2)}
+            }
+        });
+    } else {
+        GQ(2);
+    }
+}
+
+// Scan succeeded - go straight to results
+function SCANRESULT(scan){
+    var type=document.getElementById('iType').value;
+    var scale=document.getElementById('iScale').value;
+    var url=document.getElementById('iUrl').value.trim();
+    var exist=[];
+    if(scan.policy)exist.push('policy');
+    if(scan.cookies)exist.push('cookies');
+    if(scan.notice)exist.push('notice');
+    if(scan.consent)exist.push('consent');
+    if(scan.optout)exist.push('optout');
+
+    var vends=scan._vendors||[];
+    var hasSens=false,sensCount=0,hasSuper=false;
+    // Detect sensitive from scan signals
+    if(scan._signals&&scan._signals.includes('payment')){hasSens=true;sensCount++}
+    // Detect from business type
+    if(type==='health'){hasSens=true;sensCount++;hasSuper=true}
+    if(type==='finance'){hasSens=true;sensCount+=2}
+
+    var score=0,findings=[],needDPO=false,dW=[];
+    var acts=[];
+    if(scan._monitoring)acts.push('monitor');
+    if(scan._profiling)acts.push('profile');
+
+    // DPO
+    if(type==='public'){needDPO=true;dW.push('גוף ציבורי (ס׳ 17ב1(א)(1))')}
+    if(acts.includes('monitor')||acts.includes('profile')){needDPO=true;dW.push('ניטור שוטף / פרופיילינג (ס׳ 17ב1(א)(3))')}
+    if(['health','finance'].includes(type)&&hasSens){needDPO=true;dW.push('עיבוד מידע רגיש כעיסוק מרכזי (ס׳ 17ב1(א)(4))')}
+    if(hasSens&&(scale==='large'||scale==='xlarge')){needDPO=true;dW.push('מידע רגיש בהיקף ניכר (ס׳ 17ב1(א)(4))')}
+
+    // Score
+    if(sensCount>0)score+=Math.min(sensCount*8,30);
+    if(hasSuper)score+=10;
+    if(scale==='large')score+=5;if(scale==='xlarge')score+=10;
+    if(acts.length>1)score+=6;
+
+    // Findings from scan
+    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'ייתכן שנדרש מינוי ממונה פרטיות (DPO)',d:'לפי הנתונים, ייתכן שחלה חובת מינוי. מומלץ לבדוק עם עורך דין.',l:dW.join(' | ')})}
+    if(!exist.includes('policy')){score+=14;findings.push({t:'c',ti:'לא זוהתה מדיניות פרטיות באתר',d:'לא נמצא קישור למדיניות פרטיות. ייתכן שקיימת בדף נפרד. מומלץ לוודא.',l:'ס׳ 11 (חובת הודעה)'})}
+    if(!exist.includes('cookies')&&vends.length>0){score+=10;findings.push({t:'c',ti:'לא זוהה באנר עוגיות',d:'זוהו '+vends.length+' סקריפטים חיצוניים ('+vends.join(', ')+'). ייתכן שנדרשת הסכמה.',l:'עקרון ההסכמה'})}
+    if(!exist.includes('notice')&&scan._signals&&scan._signals.includes('forms')){score+=5;findings.push({t:'w',ti:'לא זוהתה הודעת פרטיות בטפסים',d:'זוהו טפסים באתר ללא הודעת פרטיות נלווית.',l:'סעיף 11 + תיקון 13'})}
+    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'ייתכן שנדרשת הסכמה מפורשת למידע רגיש',d:'סוג העסק עשוי לדרוש הסכמה פעילה ומדעת.',l:'עקרון ההסכמה + תיקון 13'})}
+    if(!exist.includes('security')){score+=3;findings.push({t:'w',ti:'מומלץ לבדוק נוהל אבטחת מידע',d:'ייתכן שנדרש נוהל כתוב.',l:'תקנות אבטחת מידע'})}
+    if(vends.length>1&&!exist.includes('contracts')){score+=vends.length>3?10:6;findings.push({t:vends.length>2?'c':'w',ti:'זוהו '+vends.length+' ספקים חיצוניים',d:'ספקים שמקבלים מידע עשויים לדרוש הסכם עיבוד.',l:'תיקון 13'})}
+
+    // OK findings
+    if(exist.includes('policy'))findings.push({t:'ok',ti:'זוהה קישור למדיניות פרטיות',d:'נמצא באתר. מומלץ לוודא שמעודכנת.',l:'תיקון 13'});
+    if(exist.includes('cookies'))findings.push({t:'ok',ti:'זוהה באנר עוגיות',d:'נמצא באתר.',l:'תיקון 13'});
+    if(exist.includes('notice'))findings.push({t:'ok',ti:'זוהתה הודעת פרטיות בטפסים',d:'',l:'סעיף 11'});
+    if(exist.includes('consent'))findings.push({t:'ok',ti:'זוהתה הסכמה מפורשת',d:'',l:'עקרון ההסכמה'});
+    if(scan._a11y)findings.push({t:'ok',ti:'זוהו אלמנטי נגישות',d:'',l:'חוק שוויון זכויות'});
+
+    score=Math.min(score,100);
+    var tier='basic';
+    if(needDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
+    else if(vends.length>2||sensCount>2||scale==='medium')tier='pro';
+
+    SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,vends,acts);
+}
+
+// Pre-fill Q4 and Q3 from scan results - only what was FOUND with certainty
+function prefillFromScan(scan){
+    // Pre-select vendors detected by scanner in Q3
+    if(scan._ga){var el=document.querySelector('#gV .ci[data-v="analytics"]');if(el)el.classList.add('on')}
+    if(scan._pixel){var el=document.querySelector('#gV .ci[data-v="pixel"]');if(el)el.classList.add('on')}
+    if(scan._vendors){scan._vendors.forEach(function(v){
+        var el=document.querySelector('#gV .ci[data-v="'+v+'"]');
+        if(el)el.classList.add('on');
+    })}
+
+    // Pre-select what was FOUND in Q4 - only confirmed items
+    if(scan.policy){var el=document.querySelector('#gE .ci[data-v="policy"]');if(el)el.classList.add('on')}
+    if(scan.cookies){var el=document.querySelector('#gE .ci[data-v="cookies"]');if(el)el.classList.add('on')}
+    if(scan.notice){var el=document.querySelector('#gE .ci[data-v="notice"]');if(el)el.classList.add('on')}
+    if(scan.consent){var el=document.querySelector('#gE .ci[data-v="consent"]');if(el)el.classList.add('on')}
+    if(scan.optout){var el=document.querySelector('#gE .ci[data-v="optout"]');if(el)el.classList.add('on')}
+}
+
+// QUICK - no longer used, scan pre-fills and user goes through questionnaire
+function QUICK(scan){
+    var type=document.getElementById('iType').value;
+    var scale=document.getElementById('iScale').value;
+    var url=document.getElementById('iUrl').value.trim();
+
+    // Smart defaults based on business type
+    var defaults={
+        ecommerce:{ident:['name','email','phone','address'],sens:['cc'],srcs:['website'],vends:['payment','analytics'],acts:[]},
+        services:{ident:['name','email','phone'],sens:[],srcs:['website','phone'],vends:['analytics'],acts:[]},
+        health:{ident:['name','email','phone','id'],sens:['medical'],srcs:['website','forms'],vends:['analytics'],acts:[]},
+        finance:{ident:['name','email','phone','id'],sens:['cc','bank','income'],srcs:['website'],vends:['analytics','payment'],acts:[]},
+        realestate:{ident:['name','email','phone'],sens:[],srcs:['website','whatsapp'],vends:['analytics'],acts:[]},
+        tech:{ident:['name','email'],sens:[],srcs:['website','app'],vends:['analytics','cloud'],acts:['monitor']},
+        retail:{ident:['name','email','phone'],sens:[],srcs:['website'],vends:['analytics','payment'],acts:[]},
+        education:{ident:['name','email','phone'],sens:['minors'],srcs:['website'],vends:['analytics'],acts:[]},
+        public:{ident:['name','email','phone','id'],sens:[],srcs:['website','forms'],vends:['analytics','cloud'],acts:[]},
+        other:{ident:['name','email','phone'],sens:[],srcs:['website'],vends:['analytics'],acts:[]}
+    };
+    var d=defaults[type]||defaults.other;
+
+    // Merge scan-detected vendors into defaults
+    if(scan._vendors){scan._vendors.forEach(function(v){if(!d.vends.includes(v))d.vends.push(v)})}
+
+    // Detect monitoring/profiling from scan
+    if(scan._monitoring&&!d.acts.includes('monitor'))d.acts.push('monitor');
+    if(scan._profiling&&!d.acts.includes('profile'))d.acts.push('profile');
+
+    // Detect accounts = more data
+    if(scan._signals&&scan._signals.includes('accounts')){
+        if(!d.ident.includes('email'))d.ident.push('email');
+        if(!d.ident.includes('name'))d.ident.push('name');
+    }
+    if(scan._signals&&scan._signals.includes('payment')&&!d.sens.includes('cc'))d.sens.push('cc');
+
+    // Build exist array from scan
+    var exist=[];
+    if(scan.policy)exist.push('policy');
+    if(scan.cookies)exist.push('cookies');
+    if(scan.notice)exist.push('notice');
+    if(scan.consent)exist.push('consent');
+    if(scan.optout)exist.push('optout');
+
+    // Run analysis directly
+    var hasSens=d.sens.length>0;
+    var hasSuper=d.sens.some(function(s){return SUPERSENS.includes(s)});
+    var sensCount=d.sens.length;
+    var score=0,findings=[],needDPO=false,dW=[];
+
+    // DPO
+    if(type==='public'){needDPO=true;dW.push('גוף ציבורי (ס׳ 17ב1(א)(1))')}
+    if(d.acts.includes('trade')){needDPO=true;dW.push('מסירת/סחר במידע (ס׳ 17ב1(א)(2))')}
+    if(d.acts.includes('monitor')||d.acts.includes('profile')){needDPO=true;dW.push('ניטור שוטף / פרופיילינג (ס׳ 17ב1(א)(3))')}
+    if(['health','finance'].includes(type)&&hasSens){needDPO=true;dW.push('עיבוד מידע רגיש כעיסוק מרכזי (ס׳ 17ב1(א)(4))')}
+    if(hasSens&&(scale==='large'||scale==='xlarge')&&!dW.some(function(r){return r.includes('(4)')})){needDPO=true;dW.push('מידע רגיש בהיקף ניכר (ס׳ 17ב1(א)(4))')}
+
+    // Score
+    if(sensCount>0)score+=Math.min(sensCount*8,30);
+    if(hasSuper)score+=10;
+    if(scale==='large')score+=5;if(scale==='xlarge')score+=10;
+    if(d.acts.includes('abroad'))score+=8;if(d.acts.length>1)score+=6;
+
+    // Findings
+    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'ייתכן שנדרש מינוי ממונה פרטיות (DPO)',d:'לפי תיקון 13, ייתכן שחלה חובת מינוי. מומלץ לבדוק עם עורך דין.',l:dW.join(' | ')})}
+    if(!exist.includes('policy')){score+=14;findings.push({t:'c',ti:'ייתכן שנדרשת מדיניות פרטיות באתר',d:'לפי תיקון 13, ייתכן שחלה חובה לפרסם מדיניות פרטיות נגישה. מומלץ לוודא עם בעל מקצוע.',l:'ס׳ 11 (חובת הודעה)'})}
+    if(!exist.includes('cookies')&&d.vends.length>0){score+=10;findings.push({t:'c',ti:'ייתכן שנדרש באנר עוגיות',d:'זוהו סקריפטים חיצוניים באתר. ייתכן שנדרשת הסכמה מפורשת מהמשתמשים.',l:'עקרון ההסכמה'})}
+    if(!exist.includes('notice')){var notW=hasSens?12:5;score+=notW;findings.push({t:hasSens?'c':'w',ti:'מומלץ לבדוק הודעת פרטיות בנקודות איסוף',d:'ייתכן שנדרש ליידע בכל נקודה שבה נאסף מידע. מומלץ לבדוק.',l:'סעיף 11 + תיקון 13'})}
+    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'ייתכן שנדרשת הסכמה מפורשת למידע רגיש',d:'מידע רגיש עשוי לדרוש הסכמה פעילה, מדעת וספציפית. מומלץ לוודא.',l:'עקרון ההסכמה + תיקון 13'})}
+    if(!exist.includes('security')){var secW=hasSens?8:3;score+=secW;findings.push({t:hasSens?'c':'w',ti:'מומלץ לבדוק נוהל אבטחת מידע',d:'ייתכן שנדרש נוהל כתוב. רמת האבטחה תלויה בסוג המידע.',l:'תקנות אבטחת מידע'})}
+    if(d.vends.length&&!exist.includes('contracts')){var cW=d.vends.length>3?10:d.vends.length>1?6:3;score+=cW;findings.push({t:d.vends.length>2?'c':'w',ti:'ייתכן שנדרשים הסכמי עיבוד עם ספקים חיצוניים',d:'זוהו ספקים שעשויים לקבל מידע. מומלץ לבדוק אם נדרש הסכם עיבוד.',l:'תיקון 13'})}
+    if(!exist.includes('delete')){score+=3;findings.push({t:'w',ti:'מומלץ לבדוק נוהל בקשות עיון/מחיקה',d:'ייתכן שנדרש נוהל לטיפול בבקשות. מומלץ לוודא.',l:'סעיפים 13-14'})}
+    if(!exist.includes('docs')){score+=2;findings.push({t:'w',ti:'מומלץ לתעד פעילויות עיבוד',d:'תיעוד עשוי לשמש הגנה בביקורת.',l:'תיקון 13'})}
+
+    // OK
+    if(exist.includes('policy'))findings.push({t:'ok',ti:'מדיניות פרטיות נמצאה באתר',d:'ודא עדכון לתיקון 13.',l:'תיקון 13'});
+    if(exist.includes('cookies'))findings.push({t:'ok',ti:'באנר עוגיות נמצא באתר',d:'ודא: אישור + דחייה + הגדרות.',l:'תיקון 13'});
+    if(exist.includes('notice'))findings.push({t:'ok',ti:'הודעת פרטיות נמצאה בטפסים',d:'ודא שמופיעה בכל נקודת איסוף.',l:'סעיף 11'});
+    if(exist.includes('consent'))findings.push({t:'ok',ti:'הסכמה מפורשת נמצאה',d:'ודא: מדעת, חופשית, ניתנת לביטול.',l:'עקרון ההסכמה'});
+    if(scan._a11y)findings.push({t:'ok',ti:'אלמנטי נגישות נמצאו',d:'',l:'חוק שוויון זכויות'});
+
+    score=Math.min(score,100);
+    var tier='basic';
+    if(needDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
+    else if(d.vends.length>2||d.acts.includes('mkt')||sensCount>2||scale==='medium')tier='pro';
+
+    SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,d.vends,d.acts);
+}
+
+// Auto-scan website
+function SCAN(cb){
+    var url=document.getElementById('iUrl').value.trim();
+    if(url.length<5){cb({});return}
+    if(!url.startsWith('http'))url='https://'+url;
+    var scanEl=document.getElementById('scanStatus');
+    if(scanEl)scanEl.style.display='block';
+
+    // Use our Vercel Function
+    fetch('https://privacy-scanner.vercel.app/api/scan?url='+encodeURIComponent(url))
+    .then(function(r){return r.json()})
+    .then(function(res){
+        if(scanEl)scanEl.style.display='none';
+        if(res.ok){cb(res)}else{cb({})}
+    })
+    .catch(function(){
+        if(scanEl)scanEl.style.display='none';
+        cb({});
+    });
+}
+function parseScan(html,cb,scanEl){
+        var res={_vendors:[],_signals:[]};
+        var h=html.toLowerCase();
+        // Privacy policy
+        if(h.includes('מדיניות פרטיות')||h.includes('privacy policy')||h.includes('privacy-policy'))res.policy=true;
+        // Cookie banner
+        if(h.includes('עוגיות')||h.includes('cookies')||h.includes('cookie-consent')||h.includes('cookie_consent')||h.includes('cookieconsent'))res.cookies=true;
+        // Privacy notice on forms
+        if(h.includes('הפרטים נאספים')||h.includes('מסכים/ה לשמירת')||h.includes('בהתאם למדיניות'))res.notice=true;
+        // Consent checkbox
+        if(h.includes('אני מסכים')||h.includes('אני מאשר'))res.consent=true;
+        // Accessibility
+        if(h.includes('נגישות')||h.includes('accessibility'))res._a11y=true;
+        // Opt-out
+        if(h.includes('הסרה')||h.includes('unsubscribe')||h.includes('opt-out'))res.optout=true;
+
+        // === VENDORS / TRACKERS ===
+        if(h.includes('gtag(')||h.includes('googletagmanager')){res._ga=true;res._vendors.push('analytics')}
+        if(h.includes('fbq(')||h.includes('facebook.com/tr')||h.includes('fbevents')){res._pixel=true;res._vendors.push('pixel')}
+        if(h.includes('outbrain'))res._vendors.push('outbrain');
+        if(h.includes('taboola'))res._vendors.push('taboola');
+        if(h.includes('tiktok'))res._vendors.push('tiktok');
+        if(h.includes('linkedin.com/px')||h.includes('snap.licdn'))res._vendors.push('linkedin');
+        if(h.includes('hotjar'))res._vendors.push('hotjar');
+        if(h.includes('mailchimp')||h.includes('ravmesser'))res._vendors.push('mail_vendor');
+        if(h.includes('intercom')||h.includes('drift')||h.includes('zendesk')||h.includes('crisp'))res._vendors.push('chat');
+
+        // === DATA SIGNALS ===
+        if(h.includes('<form'))res._signals.push('forms');
+        if(h.includes('type="email"')||h.includes('type=\\"email\\"')||h.includes('placeholder="אימייל"'))res._signals.push('email');
+        if(h.includes('type="tel"')||h.includes('placeholder="טלפון"'))res._signals.push('phone');
+        if(h.includes('login')||h.includes('התחברות')||h.includes('הרשמה')||h.includes('signup'))res._signals.push('accounts');
+        if(h.includes('credit')||h.includes('אשראי')||h.includes('סליקה'))res._signals.push('payment');
+
+        // === DETECT MONITORING ===
+        res._monitoring=res._vendors.length>=3||(h.includes('hotjar'))||(h.includes('taboola')&&h.includes('outbrain'));
+        res._profiling=res._vendors.includes('pixel')||res._vendors.includes('tiktok')||res._vendors.includes('linkedin');
+
+        if(scanEl)scanEl.style.display='none';
+        cb(res);
+}
+
+function RUN(){
+    // First scan, then analyze
+    SCAN(function(scanResults){
+        _ANALYZE(scanResults);
+    });
+}
+
+function _ANALYZE(scan){
+    var type=document.getElementById('iType').value,scale=document.getElementById('iScale').value,url=document.getElementById('iUrl').value.trim();
+    var hasUrl=url.length>3;
+    var ident=S('gI'),sens=S('gS'),srcs=S('gR'),acts=S('gA'),vends=S('gV'),exist=S('gE');
+
+    // Auto-add from scan results
+    if(scan.policy&&!exist.includes('policy'))exist.push('policy');
+    if(scan.cookies&&!exist.includes('cookies'))exist.push('cookies');
+    if(scan.notice&&!exist.includes('notice'))exist.push('notice');
+    if(scan.consent&&!exist.includes('consent'))exist.push('consent');
+    if(scan.optout&&!exist.includes('optout'))exist.push('optout');
+    // Auto-detect vendors from scan
+    if(scan._ga&&!vends.includes('analytics'))vends.push('analytics');
+    if(scan._pixel&&!vends.includes('pixel'))vends.push('pixel');
+    var hasSens=sens.length>0,hasSuper=sens.some(function(s){return SUPERSENS.includes(s)}),sensCount=sens.length;
+    var score=0,findings=[],needDPO=false,dW=[];
+
+    // === DPO (Section 17b1) ===
+    if(type==='public'){needDPO=true;dW.push('גוף ציבורי (ס׳ 17ב1(א)(1))')}
+    if(acts.includes('trade')){needDPO=true;dW.push('מסירת/סחר במידע (ס׳ 17ב1(א)(2))')}
+    if(acts.includes('monitor')||acts.includes('profile')){needDPO=true;dW.push('ניטור שוטף / פרופיילינג (ס׳ 17ב1(א)(3))')}
+    if(['health','finance'].includes(type)&&hasSens){needDPO=true;dW.push('עיבוד מידע רגיש כעיסוק מרכזי (ס׳ 17ב1(א)(4))')}
+    if(hasSens&&(scale==='large'||scale==='xlarge')&&!dW.some(function(r){return r.includes('(4)')})){needDPO=true;dW.push('מידע רגיש בהיקף ניכר (ס׳ 17ב1(א)(4))')}
+
+    // === SCORING ===
+    if(sensCount>0)score+=Math.min(sensCount*8,30);
+    if(hasSuper)score+=10;
+    if(scale==='large')score+=5;if(scale==='xlarge')score+=10;
+    if(acts.includes('abroad'))score+=8;if(acts.length>1)score+=6;
+    if(D.cc)score+=12;
+
+    // === FINDINGS - ניסוח זהיר: "ייתכן/מומלץ", לא "חייב/חובה" ===
+    if(needDPO&&!exist.includes('dpo')){score+=15;findings.push({t:'c',ti:'ייתכן שנדרש מינוי ממונה פרטיות (DPO)',d:'לפי הנתונים שהוזנו, ייתכן שחלה חובת מינוי לפי תיקון 13. מומלץ לבדוק עם עורך דין.',l:dW.join(' | ')})}
+    if(hasUrl&&!exist.includes('policy')){score+=14;findings.push({t:'c',ti:'ייתכן שנדרשת מדיניות פרטיות באתר',d:'לפי תיקון 13, ייתכן שחלה חובה לפרסם מדיניות פרטיות. מומלץ לוודא.',l:'ס׳ 11 (חובת הודעה)'})}
+    if(hasUrl&&!exist.includes('cookies')&&(vends.includes('analytics')||vends.includes('pixel')||vends.includes('outbrain'))){score+=10;findings.push({t:'c',ti:'ייתכן שנדרש באנר עוגיות',d:'צוין שימוש בכלי ניתוח/פרסום. ייתכן שנדרשת הסכמה מפורשת.',l:'עקרון ההסכמה'})}
+    if(!exist.includes('notice')){var notW=hasSens?12:5;score+=notW;findings.push({t:hasSens?'c':'w',ti:'מומלץ לבדוק הודעת פרטיות בנקודות איסוף',d:'ייתכן שנדרש ליידע בכל נקודה שבה נאסף מידע.',l:'סעיף 11 + תיקון 13'})}
+    if(hasSens&&!exist.includes('consent')){score+=14;findings.push({t:'c',ti:'ייתכן שנדרשת הסכמה מפורשת למידע רגיש',d:'צוין איסוף מידע רגיש. ייתכן שנדרשת הסכמה פעילה ומדעת.',l:'עקרון ההסכמה + תיקון 13'})}
+    if(D.cc){score+=5;findings.push({t:'c',ti:'מומלץ לבדוק את אחסון פרטי האשראי',d:'ייתכן שנדרשת עמידה בתקני PCI DSS. מומלץ לשקול סליקה חיצונית.',l:'תיקון 13'})}
+    if(!exist.includes('security')){var secW=hasSens||scale!=='small'?8:3;score+=secW;findings.push({t:hasSens?'c':'w',ti:'מומלץ לבדוק נוהל אבטחת מידע',d:'ייתכן שנדרש נוהל כתוב. רמת האבטחה תלויה בסוג המידע.',l:'תקנות אבטחת מידע'})}
+    if(vends.length&&!exist.includes('contracts')){score+=vends.length>2?8:4;findings.push({t:'w',ti:'ייתכן שנדרשים הסכמי עיבוד עם ספקים',d:'ספקים שמקבלים מידע עשויים לדרוש הסכם עיבוד. מומלץ לבדוק.',l:'תיקון 13'})}
+    if(!exist.includes('delete')){score+=4;findings.push({t:'w',ti:'מומלץ לבדוק נוהל בקשות עיון/מחיקה',d:'ייתכן שנדרש נוהל. יש לטפל בבקשה במועדים שנקבעו בתקנות.',l:'סעיפים 13-14'})}
+    if(acts.includes('mkt')&&!exist.includes('optout')){score+=6;findings.push({t:'w',ti:'מומלץ לבדוק מנגנון הסרה מדיוור',d:'ייתכן שנדרשת הסכמה מפורשת + אפשרות הסרה.',l:'סעיף 30א לחוק התקשורת'})}
+    if(!exist.includes('docs')){score+=2;findings.push({t:'w',ti:'מומלץ לתעד פעילויות עיבוד',d:'תיעוד עשוי לשמש הגנה בביקורת.',l:'תיקון 13'})}
+    if(!exist.includes('training')&&(scale!=='small'||hasSens)){score+=2;findings.push({t:'w',ti:'מומלץ לבצע הדרכת עובדים',d:'עובדים עם גישה למידע צריכים הדרכה תקופתית.',l:'תקנה 7'})}
+    if(acts.includes('abroad')){findings.push({t:'w',ti:'העברת מידע לחו"ל',d:'מותר רק למדינות עם הגנה מקבילה (white list) או באמצעות הסכם חוזי.',l:'תיקון 13'})}
+    if((scale==='xlarge'&&hasSens)||type==='public'||acts.includes('trade')){if(!exist.includes('registry'))findings.push({t:'w',ti:'ייתכן שנדרש רישום מאגר מידע',d:'מאגר ציבורי, מאגר למסירת מידע, או מידע רגיש על 100K+ עלולים לחייב רישום.',l:'לבדיקה'})}
+
+    // OK
+    if(exist.includes('policy'))findings.push({t:'ok',ti:'מדיניות פרטיות קיימת',d:'ודא עדכון לתיקון 13.',l:'תיקון 13'});
+    if(exist.includes('cookies'))findings.push({t:'ok',ti:'באנר עוגיות קיים',d:'ודא: אישור + דחייה + הגדרות.',l:'תיקון 13'});
+    if(exist.includes('consent')&&hasSens)findings.push({t:'ok',ti:'הסכמה מפורשת קיימת',d:'ודא: מדעת, חופשית, ספציפית, ניתנת לביטול.',l:'עקרון ההסכמה'});
+    if(exist.includes('security'))findings.push({t:'ok',ti:'נוהל אבטחה קיים',d:'ודא התאמה לרמה (בסיסית/בינונית/גבוהה).',l:'תקנות אבטחת מידע'});
+    if(exist.includes('dpo'))findings.push({t:'ok',ti:'ממונה פרטיות מונה',d:'ודא: ידע מעמיק בדיני פרטיות, הבנה בטכנולוגיה ואבטחת מידע, ללא ניגוד עניינים (ס׳ 17ב3).',l:'סעיף 17ב1'});
+    if(exist.includes('docs'))findings.push({t:'ok',ti:'תיעוד Accountability קיים',d:'המשך לתעד באופן שוטף.',l:'תיקון 13'});
+
+    score=Math.min(score,100);
+
+    // === DETERMINE TIER ===
+    var tier='basic';
+    if(needDPO||hasSuper||(hasSens&&(scale==='large'||scale==='xlarge')))tier='full';
+    else if(vends.length>2||acts.includes('mkt')||sensCount>2||scale==='medium')tier='pro';
+
+    SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,vends,acts);
+}
+
+function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,vends,acts){
+    for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';
+    document.getElementById('res').className='rc a';
+    document.getElementById('qpf').style.width='100%';
+
+    var cls,label,sub,sc;
+    if(score<=18){cls='good';label='לפי הנתונים שהוזנו, נראה שהעסק עומד בדרישות';sub='מומלץ לוודא מול בעל מקצוע';sc='color:var(--grn)'}
+    else if(score<=45){cls='mid';label='זוהו נושאים שמומלץ לבדוק';sub='ייתכן שנדרשות התאמות. מומלץ ייעוץ';sc='color:var(--amb)'}
+    else{cls='bad';label='זוהו נושאים שעשויים לדרוש טיפול';sub='מומלץ לפנות לבעל מקצוע בהקדם';sc='color:var(--red)'}
+
+    document.getElementById('rT').className='rt '+cls;
+    var rs=document.getElementById('rS');rs.textContent=score+'/100';rs.style.cssText=sc;
+    document.getElementById('rL').textContent=label;
+    document.getElementById('rU').textContent=sub;
+
+    var dv=document.getElementById('dB');
+    if(needDPO){dv.className='db req';dv.innerHTML='<b>ייתכן שנדרש מינוי ממונה פרטיות (DPO)</b><p>'+dW.join('<br>')+'<br><em style="font-size:.9em;opacity:.7">אינדיקציה ראשונית. מומלץ לוודא עם עורך דין.</em></p>'}
+    else{dv.className='db none';dv.innerHTML='<b>לפי הנתונים שהוזנו, ככל הנראה לא נדרש מינוי ממונה</b><p>חלות החובות הכלליות של החוק. מומלץ לוודא.</p>'}
+
+    var crits=findings.filter(function(f){return f.t==='c'}),warns=findings.filter(function(f){return f.t==='w'}),oks=findings.filter(function(f){return f.t==='ok'});
+    var h='';
+    if(crits.length){h+='<div class="fg2"><div class="fg2t c">נדרש טיפול ('+crits.length+')</div>';crits.forEach(function(f){h+=FC(f)});h+='</div>'}
+    if(warns.length){h+='<div class="fg2"><div class="fg2t w">לתשומת לב ('+warns.length+')</div>';warns.forEach(function(f){h+=FC(f)});h+='</div>'}
+    if(oks.length){h+='<div class="fg2"><div class="fg2t ok">תקין ('+oks.length+')</div>';oks.forEach(function(f){h+=FC(f)});h+='</div>'}
+    document.getElementById('fnd').innerHTML=h;
+
+    // === CTA - no price, just contact ===
+    var pa=document.getElementById('pkgArea');
+
+    var pkg='<div class="pkg basic">';
+    if(score<=18){
+        // Green - still show contact option
+        pkg+='<h3 style="margin-bottom:8px">נראה שהעסק עומד בדרישות</h3>';
+        pkg+='<p class="ps" style="margin-bottom:12px">יש שאלות? רוצים לוודא? דברו איתי.</p>';
+    } else {
+        pkg+='<h3 style="margin-bottom:8px">רוצים לסדר את זה?</h3>';
+        pkg+='<p class="ps" style="margin-bottom:12px">אחזור אליכם עם פתרון מותאם</p>';
+    }
+    // WhatsApp direct button - always visible
+    var waMsg=encodeURIComponent('שלום עו"ד אלישע,\nביצעתי בדיקת ציות לתיקון 13.\nציון: '+score+'/100\nממצאים: '+crits.length+' נדרש טיפול, '+warns.length+' לתשומת לב\n'+(needDPO?'חובת DPO: כן\n':'')+(url?'אתר: '+url+'\n':'')+'\nאשמח לשמוע איך להסדיר.');
+    pkg+='<a href="https://wa.me/972549260698?text='+waMsg+'" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:#25D366;color:#fff;border:none;border-radius:10px;font-family:Heebo;font-size:1em;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;margin-bottom:12px;-webkit-tap-highlight-color:transparent"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:#fff;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>דברו איתי בוואטסאפ</a>';
+    pkg+='<a href="tel:054-9260698" style="display:block;width:100%;padding:14px;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;font-family:Heebo;font-size:.92em;font-weight:600;text-decoration:none;text-align:center;margin-bottom:16px">או התקשרו: 054-9260698</a>';
+
+    // OR leave details for lead
+    pkg+='<div style="text-align:center;font-size:.78em;color:rgba(255,255,255,.35);margin-bottom:10px">או השאירו פרטים ואחזור אליכם</div>';
+    pkg+='<input type="text" id="oN" placeholder="שם מלא" style="width:100%;padding:14px;border:1px solid rgba(200,169,110,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-family:Heebo;font-size:.9em;text-align:center;margin-bottom:8px;box-sizing:border-box">';
+    pkg+='<input type="text" id="oP" placeholder="טלפון" style="width:100%;padding:14px;border:1px solid rgba(200,169,110,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-family:Heebo;font-size:.9em;text-align:center;margin-bottom:8px;box-sizing:border-box">';
+    pkg+='<input type="text" id="oE" placeholder="אימייל" style="width:100%;padding:14px;border:1px solid rgba(200,169,110,.2);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-family:Heebo;font-size:.9em;text-align:center;margin-bottom:10px;box-sizing:border-box">';
+    pkg+='<div style="text-align:right;margin:6px 0 10px;width:100%;box-sizing:border-box">';
+    pkg+='<label style="display:flex;align-items:flex-start;gap:10px;font-size:.82em;color:rgba(255,255,255,.55);line-height:1.6;cursor:pointer;margin-bottom:8px;-webkit-tap-highlight-color:transparent"><input type="checkbox" id="ck1" required style="margin-top:4px;flex-shrink:0;min-width:22px;min-height:22px;width:22px;height:22px"><span style="flex:1;min-width:0">אני מאשר/ת כי הכלי מספק הערכה ראשונית בלבד. אני מסכים/ה ל<a href="#" onclick="event.stopPropagation();OM(\'terms\');return false" style="color:var(--gl)">תנאי השימוש</a> ול<a href="#" onclick="event.stopPropagation();OM(\'priv\');return false" style="color:var(--gl)">מדיניות הפרטיות</a>. *</span></label>';
+    pkg+='<label style="display:flex;align-items:flex-start;gap:10px;font-size:.78em;color:rgba(255,255,255,.4);line-height:1.5;cursor:pointer;-webkit-tap-highlight-color:transparent"><input type="checkbox" id="ck2" style="margin-top:4px;flex-shrink:0;min-width:22px;min-height:22px;width:22px;height:22px"><span style="flex:1;min-width:0">אני מסכים/ה לקבל עדכונים מקצועיים. (רשות)</span></label>';
+    pkg+='</div>';
+    pkg+='<a class="bbuy" id="buyB" href="#" target="_blank" onclick="BUY(event)" style="display:block;width:100%;padding:14px;background:var(--gold);color:var(--nd);border:none;border-radius:8px;font-family:Heebo;font-size:.95em;font-weight:700;cursor:pointer;text-decoration:none;text-align:center">שלחו פרטים</a>';
+    pkg+='<div style="font-size:.68em;color:rgba(255,255,255,.25);margin-top:8px;text-align:center">תשובה תוך 24 שעות</div>';
+    pkg+='</div>';
+
+    pa.innerHTML=pkg;
+    window._R={score:score,crits:crits.length,warns:warns.length,needDPO:needDPO,dpoWhy:dW.join('; '),url:url,type:type,tier:tier,scale:scale};
+    document.querySelector('.ow').scrollTo({top:0,behavior:'smooth'});
+}
+
+function FC(f){return'<div class="fd '+f.t+'"><b>'+f.ti+'</b><p>'+f.d+'</p><div class="lw">'+f.l+'</div></div>'}
+
+function BUY(e){
+    var n=document.getElementById('oN').value.trim(),p=document.getElementById('oP').value.trim(),em=document.getElementById('oE').value.trim();
+    if(!n){alert('נא להזין שם');e.preventDefault();return}
+    if(!p&&!em){alert('נא להזין טלפון או אימייל');e.preventDefault();return}
+    if(!document.getElementById('ck1').checked){alert('נא לאשר את תנאי השימוש');e.preventDefault();return}
+    var r=window._R||{};
+    var m='שלום עו"ד אלישע,\n'+
+        'ביצעתי בדיקת ציות לתיקון 13 באתר שלכם.\n\n'+
+        'שם: '+n+'\n'+
+        'טלפון: '+(p||'-')+'\n'+
+        'אימייל: '+(em||'-')+'\n'+
+        (r.url?'אתר: '+r.url+'\n':'')+
+        'עסק: '+(BL[r.type]||'-')+'\n\n'+
+        'תוצאות: '+r.score+'/100\n'+
+        'ממצאים: '+r.crits+' נדרש טיפול, '+r.warns+' לתשומת לב\n'+
+        (r.needDPO?'חובת DPO: כן\n':'')+
+        '\nאשמח לשמוע איך אפשר להסדיר.';
+    document.getElementById('buyB').href='https://wa.me/972549260698?text='+encodeURIComponent(m);
+
+    // Send lead to email via Formspree
+    fetch('https://formspree.io/f/mgopabze',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+            _subject:'ליד חדש: בדיקת ציות תיקון 13',
+            name:n,
+            phone:p,
+            email:em,
+            business:BL[r.type]||r.type||'',
+            website:r.url||'',
+            scale:r.scale||'',
+            score:r.score+'/100',
+            findings:r.crits+' נדרש טיפול, '+r.warns+' לתשומת לב',
+            dpo:r.needDPO?'חובה: '+r.dpoWhy:'לא נדרש',
+            marketing:document.getElementById('ck2').checked?'הסכים לעדכונים':'לא',
+            source:'privacy-shield'
+        })
+    }).catch(function(){});
+}
+
+function RST(){for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';document.getElementById('res').className='rc';document.querySelectorAll('.ci.on').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('.tb').forEach(function(e){e.className='tb'});D={cc:null};GQ(1)}
+
+// A11y
+function AF(d){FS=Math.min(150,Math.max(80,FS+d));document.documentElement.style.fontSize=FS+'%'}
+function AR(){FS=100;document.documentElement.style.fontSize='100%';document.documentElement.classList.remove('a11y-contrast','a11y-links','a11y-gray')}
+
+// Cookies
+
+// Modals
+var MD={
+priv:'<h2 style="font-size:1.2em;font-weight:700;color:var(--navy);margin-bottom:6px">מדיניות פרטיות</h2><p style="font-size:.72em;color:var(--mt);margin-bottom:16px">עודכן: מאי 2026</p><div style="font-size:.82em;color:var(--mt);line-height:1.7"><p style="margin-bottom:10px"><b style="color:var(--tx)">1. כללי</b><br>מדיניות זו מתארת כיצד משרד עו"ד אלון אלישע אוסף, משתמש ומגן על מידע אישי. פועל בהתאם לחוק הגנת הפרטיות התשמ"א-1981 ותיקון 13.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">2. מידע שנאסף</b><br>תשובות לשאלון (סוג עסק, מידע, פעילויות). פרטי קשר (שם, טלפון, אימייל, אתר), רק אם שלחת. מידע טכני (IP, דפדפן), לצורכי אבטחה.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">3. מטרות</b><br>הערכת ציות לתיקון 13. יצירת קשר לפי בקשה. שיפור הכלי.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">4. צדדים שלישיים</b><br>לא נמכור מידע. שיתוף רק עם ספקי שירות (תחת סודיות) או בדרישה חוקית.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">5. עוגיות</b><br>חיוניות + אנליטיות (רק לאחר הסכמה).</p><p style="margin-bottom:10px"><b style="color:var(--tx)">6. אבטחה</b><br>SSL + אמצעים סבירים.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">7. שמירה</b><br>תשובות מעובדות בדפדפן ונמחקות בסגירה. פרטי קשר נשמרים לפי נוהלי המשרד.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">8. זכויות</b><br>עיון, תיקון, מחיקה, התנגדות לדיוור: <a href="mailto:alonelisha3@gmail.com" style="color:var(--navy)">alonelisha3@gmail.com</a></p><p><b style="color:var(--tx)">9. שינויים</b><br>המשרד רשאי לעדכן. המשך שימוש = הסכמה.</p></div>',
+terms:'<h2 style="font-size:1.2em;font-weight:700;color:var(--navy);margin-bottom:6px">תנאי שימוש</h2><p style="font-size:.72em;color:var(--mt);margin-bottom:16px">עודכן: מאי 2026</p><div style="font-size:.82em;color:var(--mt);line-height:1.7"><p style="margin-bottom:10px"><b style="color:var(--tx)">1. כללי</b><br>השימוש מהווה הסכמה לתנאים אלה.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">2. מהות</b><br>הערכה ראשונית של עמידה בתיקון 13. תוצאות כלליות ואוטומטיות.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">3. אי-ייעוץ</b><br><b style="color:var(--tx)">אינו מהווה ייעוץ משפטי</b>, אינו יוצר יחסי עו"ד-לקוח.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">4. הגבלת אחריות</b><br>המשרד אינו אחראי לנזק מהשימוש. האחריות לנכונות המידע היא על המשתמש.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">5. שיפוי</b><br>המשתמש מתחייב לשפות בגין תביעות הנובעות משימוש.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">6. קניין רוחני</b><br>כל התכנים הם קניין המשרד.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">7. זמינות</b><br>ללא התחייבות לזמינות רציפה.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">8. דין חל</b><br>דיני ישראל. סמכות: ת"א.</p><p><b style="color:var(--tx)">9. קשר</b><br><a href="tel:054-9260698" style="color:var(--navy)">054-9260698</a> · <a href="mailto:alonelisha3@gmail.com" style="color:var(--navy)">alonelisha3@gmail.com</a></p></div>',
+a11y:'<h2 style="font-size:1.2em;font-weight:700;color:var(--navy);margin-bottom:16px">הצהרת נגישות</h2><div style="font-size:.82em;color:var(--mt);line-height:1.7"><p style="margin-bottom:10px">משרד עו"ד אלון אלישע מחויב לנגישות בהתאם לחוק שוויון זכויות, התשנ"ח-1998.</p><p style="margin-bottom:10px"><b style="color:var(--tx)">פעולות:</b> קריאת מסך, מקלדת, ניגודיות, הגדלת טקסט, RTL מלא.</p><p><b style="color:var(--tx)">פניות:</b> <a href="mailto:alonelisha3@gmail.com" style="color:var(--navy)">alonelisha3@gmail.com</a> · <a href="tel:054-9260698" style="color:var(--navy)">054-9260698</a></p></div>'
+};
+function OM(id){var u={priv:'privacy-policy.html',terms:'terms.html',a11y:'accessibility.html'}[id];if(u){window.open(u,'_blank');return}document.getElementById('mc').innerHTML=MD[id]||'';document.getElementById('mo').style.display='block';document.body.style.overflow='hidden'}
+function CM(){document.getElementById('mo').style.display='none';if(!document.getElementById('qo').classList.contains('open'))document.body.style.overflow=''}
+
+</script>

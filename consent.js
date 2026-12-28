@@ -76,19 +76,22 @@
 
   /* ---------- UI ---------- */
   var css = '' +
-    '#elck{position:fixed;inset:auto 0 0 0;z-index:10050;background:#fff;color:#1b2333;border-top:3px solid #c8a96e;' +
-    'box-shadow:0 -6px 24px rgba(7,13,31,.18);font-family:Heebo,Arial,sans-serif;direction:rtl;text-align:right}' +
-    '#elck .ck-in{max-width:880px;margin:0 auto;padding:16px 20px}' +
-    '#elck p{margin:0 0 12px;font-size:15px;line-height:1.6}' +
+    '#elck{position:fixed;left:16px;bottom:16px;z-index:10050;width:min(400px,calc(100vw - 24px));background:#fff;color:#1b2333;border:1px solid #e4dcc0;border-radius:12px;' +
+    'box-shadow:0 12px 36px rgba(7,13,31,.22);font-family:Heebo,Arial,sans-serif;direction:rtl;text-align:right}' +
+    '@media (max-width:960px){#elck{left:0;right:0;width:auto;bottom:0;border-radius:12px 12px 0 0;border-bottom:0}#elck .ck-in{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}#elck p{margin:0 0 8px;font-size:13px}body.ck-open .bar{display:none!important}}' +
+    '#elck .ck-in{padding:14px 16px}' +
+    '#elck p{margin:0 0 10px;font-size:14px;line-height:1.55}' +
     '#elck a{color:#0b2a55;text-decoration:underline}' +
-    '#elck .ck-row{display:flex;flex-wrap:wrap;gap:8px}' +
-    '#elck button::after,#elck div::after{content:none!important}#elck button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:8px;cursor:pointer;border:2px solid #0b2a55}' +
-    '#elck .ck-p{background:#0b2a55;color:#fff}#elck .ck-s{background:#fff;color:#0b2a55}' +
+    '#elck .ck-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}' +
+    '#elck button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 18px;border-radius:8px;cursor:pointer}' +
+    '#elck .ck-p,#elck .ck-s{background:#070D1F;color:#fff;border:2px solid #070D1F;flex:1}' +
+    '#elck .ck-l{background:none;border:0;color:#0b2a55;text-decoration:underline;padding:6px 4px;font-weight:600}' +
+    '#elck button::after,#elck div::after{content:none!important}' +
     '#elck button:focus-visible,#elck input:focus-visible{outline:3px solid #c8a96e;outline-offset:2px}' +
-    '#elck fieldset{border:1px solid #d8d2c2;border-radius:8px;margin:0 0 12px;padding:10px 14px}' +
-    '#elck legend{font-weight:700;padding:0 6px}' +
-    '#elck label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14px;line-height:1.5}' +
-    '#elck input{width:20px;height:20px;margin-top:2px;flex:none}' +
+    '#elck fieldset{border:1px solid #d8d2c2;border-radius:8px;margin:0 0 10px;padding:8px 12px}' +
+    '#elck legend{font-weight:700;padding:0 6px;font-size:14px}' +
+    '#elck label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.45}' +
+    '#elck input{width:20px;height:20px;margin-top:1px;flex:none}' +
     '#elck [hidden]{display:none!important}';
 
   function build() {
@@ -98,18 +101,16 @@
     box.id = 'elck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'הגדרות עוגיות'); box.hidden = true;
     box.innerHTML =
       '<div class="ck-in">' +
-      '<p>האתר משתמש בעוגיות חיוניות כדי לפעול. ' +
-      (hasMarketing ? 'בעוגיות למדידה ולשיווק ' : 'בעוגיות למדידה ') +
-      'נשתמש רק אם תאשרו. אפשר לשנות את הבחירה בכל עת בקישור "הגדרות עוגיות" בתחתית הדף.</p>' +
+      '<p>' + (hasMarketing ? 'עוגיות מדידה ושיווק נטענות רק באישורכם.' : 'עוגיות מדידה נטענות רק באישורכם.') + '</p>' +
       '<div class="ck-set" hidden><fieldset><legend>בחירת עוגיות</legend>' +
       '<label><input type="checkbox" checked disabled> <span><b>חיוניות</b>. שמירת הבחירה שלכם ותפקוד האתר. תמיד פעילות.</span></label>' +
       '<label><input type="checkbox" id="elck-a"> <span><b>מדידה</b>. Google Analytics, כדי להבין אילו דפים עוזרים לגולשים.</span></label>' +
       (hasMarketing ? '<label><input type="checkbox" id="elck-m"> <span><b>שיווק</b>. Google Ads ו-Meta, כדי למדוד מודעות.</span></label>' : '') +
       '</fieldset></div>' +
       '<div class="ck-row">' +
-      '<button type="button" class="ck-p" data-a="all">אישור הכול</button>' +
+      '<button type="button" class="ck-p" data-a="all">אישור</button>' +
       '<button type="button" class="ck-s" data-a="none">דחייה</button>' +
-      '<button type="button" class="ck-s" data-a="open">הגדרות</button>' +
+      '<button type="button" class="ck-l" data-a="open">הגדרות</button>' +
       '<button type="button" class="ck-p" data-a="save" hidden>שמירת הבחירה</button>' +
       '</div></div>';
     document.body.appendChild(box);
@@ -127,10 +128,10 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && consent) hide(); });
     return box;
   }
-  function show() { var b = build(); b.hidden = false; }
-  function hide() { var b = document.getElementById('elck'); if (b) b.hidden = true; }
+  function show() { var b = build(); b.hidden = false; document.body.classList.add('ck-open'); }
+  function hide() { var b = document.getElementById('elck'); if (b) b.hidden = true; document.body.classList.remove('ck-open'); }
   function openSettings() {
-    var b = build(); b.hidden = false;
+    var b = build(); b.hidden = false; document.body.classList.add('ck-open');
     b.querySelector('.ck-set').hidden = false;
     b.querySelector('[data-a="open"]').hidden = true;
     b.querySelector('[data-a="save"]').hidden = false;

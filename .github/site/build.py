@@ -16,11 +16,11 @@ ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 OFFICE = {"@type": "LegalService", "@id": SITE + "/#office", "name": "משרד עורכי דין אלון אלישע",
           "url": SITE + "/", "telephone": "+972-54-926-0698", "email": "alonelisha3@gmail.com",
-          "image": SITE + "/img/og-default.jpg",
+          "image": SITE + "/img/share-image.jpg",
           "address": {"@type": "PostalAddress", "addressLocality": "הרצליה", "addressCountry": "IL"},
           "areaServed": "IL", "founder": {"@id": SITE + "/#alon"}}
 PERSON = {"@type": "Person", "@id": SITE + "/#alon", "name": "אלון אלישע", "jobTitle": "עורך דין",
-          "image": SITE + "/img/portrait.jpg", "worksFor": {"@id": SITE + "/#office"},
+          "image": SITE + "/img/alon-elisha-800.jpg", "worksFor": {"@id": SITE + "/#office"},
           "alumniOf": {"@type": "CollegeOrUniversity", "name": "המסלול האקדמי המכללה למנהל"},
           "sameAs": [LINKEDIN],
           "hasCredential": [
@@ -42,7 +42,10 @@ def breadcrumbs_ld(items):
         for i, (u, n) in enumerate(items)]}
 
 
-def head(title, desc, path, graph, og_type='website', robots=None):
+def head(title, desc, path, graph, og_type='website', robots=None, extra_head=''):
+    cur = lambda u: ' aria-current="page"' if u == path else ''
+    nav_items = ''.join(f'<li><a href="{u}"{cur(u)}>{t}</a></li>' for u, t in NAV)
+    menu_items = ''.join(f'<li><a href="{u}"{cur(u)}>{t}</a></li>' for u, t in [('index.html', 'דף הבית')] + NAV + [('landing-privacy.html', 'בדיקת פרטיות'), ('landing-tzavaah.html', 'צוואה דיגיטלית'), ('landing-yipui-koach.html', 'ייפוי כוח מתמשך')])
     canon = SITE + '/' + ('' if path == 'index.html' else path)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return f'''<!DOCTYPE html>
@@ -60,7 +63,7 @@ def head(title, desc, path, graph, og_type='website', robots=None):
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:url" content="{canon}">
-  <meta property="og:image" content="{SITE}/img/og-default.jpg">
+  <meta property="og:image" content="{SITE}/img/share-image.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070D1F'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23E2A43B' font-family='Arial' font-weight='900'%3E%D7%90%3C/text%3E%3C/svg%3E">
@@ -68,19 +71,34 @@ def head(title, desc, path, graph, og_type='website', robots=None):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=David+Libre:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  {extra_head}
   <script type="application/ld+json">{ld}</script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html">אלון אלישע<span>.</span> עורך דין</a>
-    <nav aria-label="ראשי"><ul>
-      {''.join(f'<li><a href="{u}"{" aria-current=page" if u == path else ""}>{t}</a></li>' for u, t in NAV)}
+    <a class="brand" href="index.html">עו״ד אלון אלישע<span class="long"><span>.</span> משרד עורכי דין</span></a>
+    <nav class="main-nav" aria-label="ראשי"><ul>
+      {nav_items}
     </ul></nav>
     <a class="tel" href="tel:{PHONE_T}">{PHONE}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
   </div>
 </header>
+<div class="menu" id="site-menu" hidden>
+  <div class="menu-scrim" data-close></div>
+  <div class="menu-panel" role="dialog" aria-modal="true" aria-label="תפריט">
+    <div class="menu-head"><span class="brand">עו״ד אלון אלישע</span><button class="menu-close" type="button" data-close aria-label="סגירת התפריט">✕</button></div>
+    <ul>
+      {menu_items}
+    </ul>
+    <div class="menu-ctas">
+      <a class="btn btn-p" href="tel:{PHONE_T}">{ICON_PHONE}{PHONE}</a>
+      <a class="btn btn-s" href="{WA}" target="_blank" rel="noopener">וואטסאפ</a>
+    </div>
+  </div>
+</div>
 '''
 
 
@@ -287,6 +305,8 @@ def split_faq_and_cta(md):
 
 
 def build_article(a):
+    import legacy_pages
+    REL = legacy_pages.make(sys.modules[__name__])[0]; NEW_REL = legacy_pages.NEW_RELATED
     main_md, faq, cta, disclaimer = split_faq_and_cta(a['md'])
     # first paragraph = direct answer
     paras = main_md.strip().split('\n\n')
@@ -299,7 +319,7 @@ def build_article(a):
              {"@type": "Article", "headline": a['h1'], "description": a['description'], "inLanguage": "he",
               "datePublished": a['published'], "dateModified": a['modified'],
               "author": {"@id": SITE + "/#alon"}, "publisher": {"@id": SITE + "/#office"},
-              "mainEntityOfPage": SITE + '/' + a['url'], "image": SITE + "/img/og-default.jpg"}]
+              "mainEntityOfPage": SITE + '/' + a['url'], "image": SITE + "/img/share-image.jpg"}]
     if faq: graph.append(faq_ld(faq))
     meta = f'<p class="meta">עו״ד אלון אلישע · פורסם {fmt_date(a["published"])} · עודכן {fmt_date(a["modified"])}</p>'.replace('אلישע', 'אלישע')
     toc_html = '<nav class="toc" aria-label="תוכן העניינים"><b>בכתבה</b><ol>' + ''.join(
@@ -307,7 +327,7 @@ def build_article(a):
     faq_block = f'<h2 id="s{len(toc)}">שאלות נפוצות</h2><div class="faq">{faq_html(faq)}</div>' if faq else ''
     cta_block = f'''<div class="cta-band"><p>{esc(cta[0])} {esc(cta[1])}</p><div class="ctas">
           <a class="btn btn-d" href="tel:{PHONE_T}">{ICON_PHONE}דברו איתי</a>
-          <a class="btn btn-s" href="{WA}" target="_blank" rel="noopener">וואטסאפ</a></div></div>''' if cta else ''
+          <a class="btn btn-s on-light" href="{WA}" target="_blank" rel="noopener">וואטסאפ</a></div></div>''' if cta else ''
     body = head(a['title'], a['description'], a['url'], graph, og_type='article') + '<main id="main">' + \
         page_hero(crumbs, a['h1'], '', ctas=False, meta=meta) + f'''
   <section>
@@ -318,8 +338,9 @@ def build_article(a):
         {body_html}
         {faq_block}
         {cta_block}
+        {REL(a['service_url'], NEW_REL[a['url']])}
         <div class="author">
-          <picture><source type="image/webp" srcset="img/portrait-520.webp"><img src="img/portrait.jpg" width="84" height="84" alt="עו״ד אלון אלישע" loading="lazy"></picture>
+          <picture><source type="image/webp" srcset="img/alon-elisha-480.webp"><img src="img/alon-elisha-480.jpg" width="84" height="84" alt="עו״ד אלון אלישע" loading="lazy"></picture>
           <div><b>עו״ד אלון אלישע</b>
             <p>עורך דין אזרחי מסחרי בהרצליה. ממונה אנרגיה מוסמך (משרד האנרגיה, 2026) ומפתח AI (האוניברסיטה העברית, 2026). מלווה עסקים, גופים ציבוריים ולקוחות פרטיים.</p>
             <a href="about.html">עוד עליי</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">לינקדאין</a></div>
@@ -364,7 +385,7 @@ def build_about():
         page_hero(crumbs, ABOUT['h1'], ABOUT['sub']) + f'''
   <section class="about">
     <div class="wrap">
-      <div class="photo"><picture><source type="image/webp" srcset="img/portrait-520.webp 520w, img/portrait-900.webp 900w" sizes="(max-width:960px) 360px, 40vw"><img src="img/portrait.jpg" width="900" height="1350" alt="עו״ד אלון אלישע"></picture></div>
+      <div class="photo"><picture><source type="image/webp" srcset="img/alon-elisha-480.webp 480w, img/alon-elisha-800.webp 800w" sizes="(max-width:960px) 360px, 40vw"><img src="img/alon-elisha-800.jpg" width="800" height="800" alt="עו״ד אלון אלישע"></picture></div>
       <div class="prose">
         {''.join(f'<h2>{h}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in ABOUT['story'])}
         <h2>תעודות והכשרות</h2>
@@ -438,3 +459,7 @@ if __name__ == '__main__':
     build_articles_index(); build_about(); build_contact()
     for p in POLICIES: build_policy(p)
     build_home()
+    import legacy_pages
+    _, bla, bll = legacy_pages.make(sys.modules[__name__])
+    for slug, m in legacy_pages.load_meta().items():
+        (bla if m['kind'] == 'article' else bll)(slug, m)

@@ -1,0 +1,119 @@
+{
+ "article-privacy-amendment13": {
+  "kind": "article",
+  "url": "article-privacy-amendment13.html",
+  "title": "תיקון 13 לחוק הגנת הפרטיות: מדריך לבעלי עסקים | עו״ד אלון אלישע",
+  "description": "מה תיקון 13 לחוק הגנת הפרטיות אומר לבעלי עסקים, מי חייב למנות ממונה, ומה כדאי לבדוק בעסק.",
+  "h1": "תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל",
+  "answer": "",
+  "category": "פרטיות",
+  "service_url": "landing-privacy.html",
+  "related": [
+   "article-dpo-obligation.html",
+   "article-cookie-banner.html"
+  ],
+  "published": "2026-06-06",
+  "modified": "2026-12-28"
+ },
+ "article-dpo-obligation": {
+  "kind": "article",
+  "url": "article-dpo-obligation.html",
+  "title": "חובת מינוי ממונה הגנת פרטיות (DPO): מי חייב ואיך ממנים | עו״ד אלון אלישע",
+  "description": "מי חייב למנות ממונה הגנת פרטיות לפי סעיף 17ב1, מה הדרישות מהממונה, ואפשרות של ממונה חיצוני.",
+  "h1": "חובת מינוי ממונה הגנת פרטיות (DPO): מי חייב, מי פטור, ואיך ממנים",
+  "answer": "",
+  "category": "פרטיות",
+  "service_url": "landing-privacy.html",
+  "related": [
+   "article-privacy-amendment13.html",
+   "article-cookie-banner.html"
+  ],
+  "published": "2026-06-06",
+  "modified": "2026-12-28"
+ },
+ "article-cookie-banner": {
+  "kind": "article",
+  "url": "article-cookie-banner.html",
+  "title": "באנר עוגיות לאתר: מה כדאי לדעת | עו״ד אלון אלישע",
+  "description": "מתי עוגיות ופיקסלים אוספים מידע אישי, מה חובת ההודעה וההסכמה, ואיך בונים באנר עוגיות סביר.",
+  "h1": "באנר עוגיות לאתר: מה החוק דורש ואיך עושים את זה נכון",
+  "answer": "",
+  "category": "פרטיות",
+  "service_url": "landing-privacy.html",
+  "related": [
+   "article-privacy-amendment13.html",
+   "article-dpo-obligation.html"
+  ],
+  "published": "2026-06-06",
+  "modified": "2026-12-28"
+ },
+ "article-tzavaah": {
+  "kind": "article",
+  "url": "article-tzavaah.html",
+  "title": "כתיבת צוואה בישראל: לפני שמתחילים | עו״ד אלון אלישע",
+  "description": "סוגי הצוואות בישראל, מה חשוב לבדוק לפני שכותבים צוואה, ואיך מפקידים אותה.",
+  "h1": "כתיבת צוואה בישראל: המדריך המלא לפני שמתחילים",
+  "answer": "",
+  "category": "צוואות",
+  "service_url": "landing-tzavaah.html",
+  "related": [
+   "article-tzavaah-digital.html",
+   "article-will-tool-flow.html"
+  ],
+  "published": "2026-03-31",
+  "modified": "2026-12-28"
+ },
+ "article-tzavaah-digital": {
+  "kind": "article",
+  "url": "article-tzavaah-digital.html",
+  "title": "צוואה דיגיטלית: כלי להכנת טיוטה ראשונית | עו״ד אלון אלישע",
+  "description": "כלי בעברית להכנת טיוטה ראשונית של צוואה, ומה קורה אחר כך עם עורך דין.",
+  "h1": "צוואה דיגיטלית בישראל: הכלי שמשנה את כללי המשחק",
+  "answer": "",
+  "category": "צוואות",
+  "service_url": "landing-tzavaah.html",
+  "related": [
+   "article-tzavaah.html",
+   "article-will-tool-flow.html"
+  ],
+  "published": "2026-04-05",
+  "modified": "2026-12-28"
+ },
+ "article-will-tool-flow": {
+  "kind": "article",
+  "url": "article-will-tool-flow.html",
+  "title": "איך עובד הכלי לצוואה דיגיטלית: שלב אחרי שלב | עו״ד אלון אלישע",
+  "description": "השאלון, שני המסלולים והטיוטה הראשונית: כך עובד הכלי לצוואה דיגיטלית.",
+  "h1": "איך עובד הכלי לצוואה דיגיטלית? מדריך מלא שלב אחרי שלב",
+  "answer": "",
+  "category": "צוואות",
+  "service_url": "landing-tzavaah.html",
+  "related": [
+   "article-tzavaah.html",
+   "article-tzavaah-digital.html"
+  ],
+  "published": "2026-07-23",
+  "modified": "2026-12-28"
+ },
+ "landing-privacy": {
+  "kind": "landing",
+  "url": "landing-privacy.html",
+  "title": "בדיקת פרטיות לאתר ולעסק: תיקון 13 | עו״ד אלון אלישע",
+  "description": "בדיקה ראשונית של האתר והעסק מול תיקון 13 לחוק הגנת הפרטיות, עם המלצות לצעד הבא.",
+  "h1": "יש לך אתר, חנות, טופס צור קשר, ניוזלטר או CRM? החוק השתנה. העסק שלך חייב להתאים את עצמו"
+ },
+ "landing-tzavaah": {
+  "kind": "landing",
+  "url": "landing-tzavaah.html",
+  "title": "צוואה דיגיטלית: טיוטה ראשונית וליווי עורך דין | עו״ד אלון אלישע",
+  "description": "טיוטה ראשונית של צוואה בשאלון קצר, ומשם בדיקה וחתימה עם עורך דין.",
+  "h1": "עושים צוואה? אותו עורך דין. אותה צוואה. בלי הפרוצדורה."
+ },
+ "landing-yipui-koach": {
+  "kind": "landing",
+  "url": "landing-yipui-koach.html",
+  "title": "ייפוי כוח מתמשך: לבחור היום מי יחליט עבורכם | עו״ד אלון אלישע",
+  "description": "ייפוי כוח מתמשך מאפשר לבחור מראש מי יחליט עבורכם אם לא תוכלו. כך זה עובד.",
+  "h1": "ייפוי כוח מתמשך: השליטה על העתיד שלכם, בידיים שלכם"
+ }
+}

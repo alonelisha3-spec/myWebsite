@@ -2,736 +2,370 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google" content="notranslate">
-
-  <!-- SEO -->
-  <title>תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל (2026) | עו"ד אלון אלישע</title>
-  <meta name="description" content="מדריך מקיף לתיקון 13 לחוק הגנת הפרטיות — מי חייב התאמה רגולטורית, מי חייב DPO, מה העיצומים הכספיים, ואיך להתחיל. עורך דין מסביר סעיף-סעיף.">
-  <meta name="keywords" content="תיקון 13, חוק הגנת הפרטיות, הגנת פרטיות לעסקים, חובת DPO, ממונה הגנת פרטיות, מדיניות פרטיות לאתר, באנר עוגיות, עיצומים כספיים, הסכמי עיבוד מידע, GDPR ישראלי, רשות הפרטיות, מאגר מידע, הסכמה מדעת, זכות מחיקה, זכות עיון">
-  <meta name="author" content="אלון אלישע, עורך דין">
-  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תיקון 13 לחוק הגנת הפרטיות: מדריך לבעלי עסקים | עו״ד אלון אלישע</title>
+  <meta name="description" content="מה תיקון 13 לחוק הגנת הפרטיות אומר לבעלי עסקים, מי חייב למנות ממונה, ומה כדאי לבדוק בעסק.">
+  
   <link rel="canonical" href="https://elisha-law.com/article-privacy-amendment13.html">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים">
-  <meta property="og:description" content="מי חייב התאמה רגולטורית? מי חייב DPO? מה העיצומים? מדריך מקיף של עורך דין — סעיף-סעיף.">
-  <meta property="og:url" content="https://elisha-law.com/article-privacy-amendment13.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="he_IL">
-  <meta property="og:image" content="https://elisha-law.com/img/og-default.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="עו״ד אלון אלישע">
-
-  <!-- Schema: Article + FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל",
-        "description": "מדריך מקיף לתיקון 13 — חובות רגולטוריות, DPO, עיצומים כספיים, ושלבי ציות מעשיים",
-        "author": {
-          "@type": "Person",
-          "name": "אלון אלישע",
-          "jobTitle": "עורך דין",
-          "url": "https://elisha-law.com"
-        },
-        "publisher": {
-          "@type": "LegalService",
-          "name": "משרד עורכי דין אלישע",
-          "url": "https://elisha-law.com"
-        },
-        "datePublished": "2026-06-06",
-        "dateModified": "2026-06-06",
-        "inLanguage": "he",
-        "mainEntityOfPage": "https://elisha-law.com/article-privacy-amendment13.html"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "מה זה תיקון 13 לחוק הגנת הפרטיות?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "תיקון 13 הוא התיקון המקיף ביותר שנעשה לחוק הגנת הפרטיות, התשמ\"א-1981. התיקון נכנס לתוקף ב-14 באוגוסט 2025 ומטיל חובות חדשות על כל גורם שאוסף, מעבד או מחזיק מידע אישי — כולל עסקים קטנים."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "האם תיקון 13 חל על עסקים קטנים?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "כן. תיקון 13 חל על כל מי שמחזיק מידע אישי — גם אם מדובר ברשימת לקוחות באקסל, קבוצת וואטסאפ, או טופס צור קשר באתר. אין סף מינימלי של גודל עסק."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "מתי חייבים למנות ממונה הגנת פרטיות (DPO)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "חובת מינוי DPO חלה על: גופים ציבוריים, גורמים שמוסרים או סוחרים במידע, גורמים שמבצעים ניטור שוטף או פרופיילינג, וגורמים שעיבוד מידע רגיש הוא עיסוקם המרכזי — לפי סעיף 17ב1 לחוק."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "מה העיצומים הכספיים בגין הפרת תיקון 13?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "עיצומים כספיים של עד 5% מהמחזור השנתי של העסק. בנוסף, תביעות אזרחיות ללא הוכחת נזק בסכום של עד 10,000 שקלים לכל הפרה (ובהפרה מכוונת — כפל פיצוי)."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "מה ההבדל בין התאמה רגולטורית לבין חובת DPO?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "התאמה רגולטורית חלה על כל עסק: מדיניות פרטיות, באנר עוגיות, הודעות פרטיות, הסכמי עיבוד עם ספקים. חובת DPO היא שכבה נוספת שחלה רק על גופים מסוימים — ציבוריים, סוחרי מידע, מנטרים, ומעבדי מידע רגיש בהיקף."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "מה נדרש לציות בסיסי לתיקון 13?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "ציות בסיסי כולל: פרסום מדיניות פרטיות מותאמת באתר, באנר עוגיות עם אישור/דחייה/הגדרות, הודעת פרטיות בכל טופס שאוסף מידע, הסכמי עיבוד עם ספקים חיצוניים, ונוהל לטיפול בבקשות עיון ומחיקה תוך 30 יום."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://elisha-law.com/" },
-          { "@type": "ListItem", "position": 2, "name": "עושים סדר", "item": "https://elisha-law.com/#making-order" },
-          { "@type": "ListItem", "position": 3, "name": "תיקון 13 — המדריך המלא" }
-        ]
-      }
-    ]
-  }
-  </script>
-
+  <meta property="og:title" content="תיקון 13 לחוק הגנת הפרטיות: מדריך לבעלי עסקים | עו״ד אלון אלישע">
+  <meta property="og:description" content="מה תיקון 13 לחוק הגנת הפרטיות אומר לבעלי עסקים, מי חייב למנות ממונה, ומה כדאי לבדוק בעסק.">
+  <meta property="og:url" content="https://elisha-law.com/article-privacy-amendment13.html">
+  <meta property="og:image" content="https://elisha-law.com/img/share-image.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070D1F'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23E2A43B' font-family='Arial' font-weight='900'%3E%D7%90%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --navy: #0d1b2e;
-      --gold: #c9a84c;
-      --light: #f5f3ef;
-      --text: #2c2c2c;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Heebo', sans-serif;
-      background: #fff;
-      color: var(--text);
-      line-height: 1.9;
-      font-size: 17px;
-    }
-
-    /* HEADER */
-    header {
-      background: var(--navy);
-      padding: 18px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 0 0 var(--gold);
-    }
-
-    .logo {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--gold);
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-decoration: none;
-    }
-
-    .back-link {
-      color: #aab;
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-    .back-link:hover { color: var(--gold); }
-
-    /* ARTICLE */
-    .article-wrap {
-      max-width: 780px;
-      margin: 60px auto;
-      padding: 0 24px 80px;
-    }
-
-    .article-meta {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 28px;
-      font-size: 0.85rem;
-      color: #888;
-    }
-
-    .article-category {
-      background: var(--gold);
-      color: #fff;
-      padding: 3px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    h1 {
-      font-family: 'Heebo', sans-serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.3;
-      margin-bottom: 20px;
-    }
-
-    .article-intro {
-      font-size: 1.1rem;
-      color: #555;
-      border-right: 4px solid var(--gold);
-      padding-right: 20px;
-      margin-bottom: 48px;
-      font-style: italic;
-    }
-
-    h2 {
-      font-family: 'Heebo', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 48px 0 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e8e4dc;
-    }
-
-    h3 {
-      font-size: 1.1rem;
-      color: var(--navy);
-      margin: 28px 0 10px;
-      font-weight: 700;
-    }
-
-    p { margin-bottom: 18px; }
-
-    ul, ol {
-      padding-right: 24px;
-      margin-bottom: 20px;
-    }
-
-    li { margin-bottom: 10px; }
-
-    .highlight-box {
-      background: var(--light);
-      border-right: 4px solid var(--gold);
-      padding: 20px 24px;
-      margin: 32px 0;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .highlight-box strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 8px;
-      font-size: 1rem;
-    }
-
-    .warning-box {
-      background: #fff8f0;
-      border-right: 4px solid #e07b39;
-      padding: 20px 24px;
-      margin: 32px 0;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .warning-box strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .law-ref {
-      background: #f0f4f8;
-      border-right: 4px solid var(--navy);
-      padding: 20px 24px;
-      margin: 32px 0;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.92rem;
-      color: #444;
-    }
-
-    .law-ref strong {
-      display: block;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 24px 0;
-      font-size: 0.92rem;
-    }
-
-    th {
-      background: var(--navy);
-      color: #fff;
-      padding: 12px 16px;
-      text-align: right;
-      font-weight: 600;
-    }
-
-    td {
-      padding: 12px 16px;
-      border-bottom: 1px solid #e8e4dc;
-    }
-
-    tr:nth-child(even) td { background: var(--light); }
-
-    .faq-item { margin-bottom: 32px; }
-
-    .faq-q {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-    }
-
-    /* CTA */
-    .cta-box {
-      background: var(--navy);
-      color: #fff;
-      padding: 40px;
-      border-radius: 12px;
-      text-align: center;
-      margin: 60px 0 40px;
-    }
-
-    .cta-box h2 {
-      color: var(--gold);
-      border: none;
-      font-size: 1.6rem;
-      margin-top: 0;
-    }
-
-    .cta-box p { color: #ccc; margin-bottom: 28px; }
-
-    .cta-btn {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      padding: 14px 36px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      transition: opacity 0.2s;
-    }
-    .cta-btn:hover { opacity: 0.9; }
-
-    .author-box {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      padding: 28px;
-      background: var(--light);
-      border-radius: 10px;
-      margin-top: 48px;
-    }
-
-    .author-info h4 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
-    .author-info p { color: #666; font-size: 0.9rem; margin: 0; }
-
-    .toc {
-      background: var(--light);
-      padding: 24px 28px;
-      border-radius: 10px;
-      margin-bottom: 48px;
-    }
-
-    .toc h3 {
-      margin: 0 0 12px;
-      font-size: 1rem;
-    }
-
-    .toc ol {
-      margin: 0;
-      padding-right: 20px;
-    }
-
-    .toc li {
-      margin-bottom: 6px;
-      font-size: 0.92rem;
-    }
-
-    .toc a {
-      color: var(--navy);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .toc a:hover { color: var(--gold); }
-
-    footer {
-      background: var(--navy);
-      color: #aab;
-      text-align: center;
-      padding: 24px;
-      font-size: 0.85rem;
-    }
-    footer a { color: var(--gold); text-decoration: none; }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.7rem; }
-      .article-wrap { margin: 32px auto; }
-      header { padding: 16px 20px; }
-      .cta-box { padding: 28px 20px; }
-      table { font-size: 0.82rem; }
-      th, td { padding: 8px 10px; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=David+Libre:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LegalService", "@id": "https://elisha-law.com/#office", "name": "משרד עורכי דין אלון אלישע", "url": "https://elisha-law.com/", "telephone": "+972-54-926-0698", "email": "alonelisha3@gmail.com", "image": "https://elisha-law.com/img/share-image.jpg", "address": {"@type": "PostalAddress", "addressLocality": "הרצליה", "addressCountry": "IL"}, "areaServed": "IL", "founder": {"@id": "https://elisha-law.com/#alon"}}, {"@type": "Person", "@id": "https://elisha-law.com/#alon", "name": "אלון אלישע", "jobTitle": "עורך דין", "image": "https://elisha-law.com/img/alon-elisha-800.jpg", "worksFor": {"@id": "https://elisha-law.com/#office"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "המסלול האקדמי המכללה למנהל"}, "sameAs": ["https://www.linkedin.com/in/alon-elisha-b019ba149/"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "ממונה אנרגיה מוסמך, משרד האנרגיה", "dateCreated": "2026"}, {"@type": "EducationalOccupationalCredential", "name": "תעודת מפתחי AI, האוניברסיטה העברית, 250 שעות אקדמיות", "dateCreated": "2026"}, {"@type": "EducationalOccupationalCredential", "name": "הכשרה לעריכת ייפוי כוח מתמשך, האפוטרופוס הכללי", "dateCreated": "2025"}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "LL.B.", "dateCreated": "2021"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://elisha-law.com/"}, {"@type": "ListItem", "position": 2, "name": "מאמרים", "item": "https://elisha-law.com/articles.html"}, {"@type": "ListItem", "position": 3, "name": "תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל", "item": "https://elisha-law.com/article-privacy-amendment13.html"}]}, {"@type": "Article", "headline": "תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל", "description": "מה תיקון 13 לחוק הגנת הפרטיות אומר לבעלי עסקים, מי חייב למנות ממונה, ומה כדאי לבדוק בעסק.", "inLanguage": "he", "datePublished": "2026-06-06", "dateModified": "2026-12-28", "author": {"@id": "https://elisha-law.com/#alon"}, "publisher": {"@id": "https://elisha-law.com/#office"}, "mainEntityOfPage": "https://elisha-law.com/article-privacy-amendment13.html", "image": "https://elisha-law.com/img/share-image.jpg"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "מה זה תיקון 13 לחוק הגנת הפרטיות?", "acceptedAnswer": {"@type": "Answer", "text": "תיקון 13 הוא התיקון המקיף ביותר שנעשה לחוק הגנת הפרטיות, התשמ\"א-1981. התיקון נכנס לתוקף ב-14 באוגוסט 2025 ומטיל חובות חדשות על כל גורם שאוסף, מעבד או מחזיק מידע אישי, כולל עסקים קטנים."}}, {"@type": "Question", "name": "האם תיקון 13 חל על עסקים קטנים?", "acceptedAnswer": {"@type": "Answer", "text": "כן. תיקון 13 חל על כל מי שמחזיק מידע אישי, גם אם מדובר ברשימת לקוחות באקסל, קבוצת וואטסאפ, או טופס צור קשר באתר. אין סף מינימלי של גודל עסק."}}, {"@type": "Question", "name": "מתי חייבים למנות ממונה הגנת פרטיות (DPO)?", "acceptedAnswer": {"@type": "Answer", "text": "חובת מינוי DPO חלה על ארבע קטגוריות: גופים ציבוריים (סעיף 17ב1(א)(1)), גורמים שמוסרים או סוחרים במידע (17ב1(א)(2)), גורמים שמבצעים ניטור שוטף או פרופיילינג (17ב1(א)(3)), וגורמים שעיבוד מידע רגיש הוא עיסוקם המרכזי (17ב1(א)(4))."}}, {"@type": "Question", "name": "מה העיצומים הכספיים בגין הפרת תיקון 13?", "acceptedAnswer": {"@type": "Answer", "text": "הרשות רשאית להטיל עיצומים כספיים בסכומים שנקבעו בחוק. ראש הרשות מפחית עיצום שעולה על 5% ממחזור העסקאות, לבקשת המפר. לעסק זעיר או קטן יש תקרות מופחתות (התוספת החמישית לחוק). בנוסף, החוק מאפשר לבית המשפט לפסוק פיצויים לדוגמה של עד 10,000 ש\"ח, בלי הוכחת נזק, רק על הפרות מסוימות שמפורטות בסעיף 15א, כמו סירוב לבקשת עיון. בחלקן התנאי הוא פנייה מוקדמת וחלוף זמן."}}, {"@type": "Question", "name": "מה ההבדל בין התאמה רגולטורית לבין חובת DPO?", "acceptedAnswer": {"@type": "Answer", "text": "התאמה רגולטורית חלה על כל עסק: חובת הודעה (ס' 11) וזכויות עיון ותיקון (ס' 13-14). בפועל, פרקטיקה מקובלת היא גם מדיניות פרטיות, באנר עוגיות והסכמים עם ספקים. חובת DPO היא שכבה נוספת שחלה רק על גופים מסוימים: ציבוריים, סוחרי מידע, מנטרים, ומעבדי מידע רגיש בהיקף."}}, {"@type": "Question", "name": "מה נדרש לציות בסיסי לתיקון 13?", "acceptedAnswer": {"@type": "Answer", "text": "ציות בסיסי כולל הודעת פרטיות בכל טופס שאוסף מידע (ס' 11), ונוהל לטיפול בבקשות עיון ותיקון (ס' 13-14) במועדים שנקבעו בתקנות. מומלץ גם לפרסם מדיניות פרטיות מותאמת, להציב באנר עוגיות עם אישור, דחייה והגדרות, ולחתום על הסכמי עיבוד עם ספקים חיצוניים."}}, {"@type": "Question", "name": "האם אפשר למנות DPO חיצוני?", "acceptedAnswer": {"@type": "Answer", "text": "כן. החוק מאפשר מינוי ממונה הגנת פרטיות חיצוני, עורך דין או יועץ פרטיות שמשמש כ-DPO בלי העסקה ישירה. זה פתרון מקובל לעסקים שחייבים DPO אבל לא בהיקף שמצדיק משרה פנימית."}}, {"@type": "Question", "name": "מה קורה אם לא עומדים בדרישות?", "acceptedAnswer": {"@type": "Answer", "text": "הרשות להגנת הפרטיות רשאית להטיל עיצומים כספיים מנהליים בלי הליך פלילי. על הפרות מסוימות שמפורטות בסעיף 15א, בית המשפט רשאי לפסוק פיצויים לדוגמה בלי הוכחת נזק. אי-ידיעה אינה הגנה."}}, {"@type": "Question", "name": "האם קבוצת וואטסאפ של לקוחות נחשבת מאגר מידע?", "acceptedAnswer": {"@type": "Answer", "text": "כן. כל אוסף מסודר של פרטים מזהים, כולל קבוצת וואטסאפ, אקסל, או אפילו פנקס טלפונים, עשוי להיחשב מאגר מידע לפי החוק ולחייב עמידה בחובות תיקון 13."}}]}]}</script>
 </head>
 <body>
-
-  <header>
-    <a href="https://elisha-law.com" class="logo">ELISHA-LAW</a>
-    <a href="https://elisha-law.com/#making-order" class="back-link">← חזרה למאמרים</a>
-  </header>
-
-  <article class="article-wrap">
-
-    <div class="article-meta">
-      <span class="article-category">הגנת פרטיות</span>
-      <span>6 יוני 2026</span>
-      <span>אלון אלישע, עו"ד</span>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">עו״ד אלון אלישע<span class="long"><span>.</span> משרד עורכי דין</span></a>
+    <nav class="main-nav" aria-label="ראשי"><ul>
+      <li><a href="index.html#services">תחומי עיסוק</a></li><li><a href="legal-counsel.html">מחלקה משפטית חיצונית</a></li><li><a href="index.html#tools">כלים</a></li><li><a href="about.html">אודות</a></li><li><a href="articles.html">מאמרים</a></li><li><a href="contact.html">צור קשר</a></li>
+    </ul></nav>
+    <a class="tel" href="tel:+972549260698">054-9260698</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
+  </div>
+</header>
+<div class="menu" id="site-menu" hidden>
+  <div class="menu-scrim" data-close></div>
+  <div class="menu-panel" role="dialog" aria-modal="true" aria-label="תפריט">
+    <div class="menu-head"><span class="brand">עו״ד אלון אלישע</span><button class="menu-close" type="button" data-close aria-label="סגירת התפריט">✕</button></div>
+    <ul>
+      <li><a href="index.html">דף הבית</a></li><li><a href="index.html#services">תחומי עיסוק</a></li><li><a href="legal-counsel.html">מחלקה משפטית חיצונית</a></li><li><a href="index.html#tools">כלים</a></li><li><a href="about.html">אודות</a></li><li><a href="articles.html">מאמרים</a></li><li><a href="contact.html">צור קשר</a></li><li><a href="landing-privacy.html">בדיקת פרטיות</a></li><li><a href="landing-tzavaah.html">צוואה דיגיטלית</a></li><li><a href="landing-yipui-koach.html">ייפוי כוח מתמשך</a></li>
+    </ul>
+    <div class="menu-ctas">
+      <a class="btn btn-p" href="tel:+972549260698"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>054-9260698</a>
+      <a class="btn btn-s" href="https://wa.me/972549260698" target="_blank" rel="noopener">וואטסאפ</a>
     </div>
-
-    <h1>תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל</h1>
-
-    <p class="article-intro">
-      תיקון 13 נכנס לתוקף באוגוסט 2025, אבל רוב בעלי העסקים עדיין לא יודעים מה בדיוק חל עליהם — ומה ההבדל בין חובות שחלות על כולם לבין חובות שחלות רק על חלק. מדריך זה מסביר את ההבחנה הזו, סעיף-סעיף.
-    </p>
-
-    <!-- TABLE OF CONTENTS -->
-    <div class="toc">
-      <h3>תוכן עניינים</h3>
-      <ol>
-        <li><a href="#what">מה זה תיקון 13 ולמה הוא חל עליך</a></li>
-        <li><a href="#distinction">ההבחנה המרכזית: התאמה רגולטורית מול חובת DPO</a></li>
-        <li><a href="#regulatory">חובות שחלות על כל עסק</a></li>
-        <li><a href="#dpo">מתי חייבים למנות ממונה הגנת פרטיות</a></li>
-        <li><a href="#penalties">עיצומים כספיים ותביעות</a></li>
-        <li><a href="#mistakes">5 טעויות שעסקים עושים</a></li>
-        <li><a href="#steps">צעדים מעשיים להתאמה</a></li>
-        <li><a href="#faq">שאלות נפוצות</a></li>
-      </ol>
+  </div>
+</div>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="פירורי לחם"><a href="index.html">דף הבית</a> / <a href="articles.html">מאמרים</a> / <span aria-current="page">תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל</span></nav>
+      <h1>תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל</h1>
+      
+      <p class="meta">עו״ד אלון אלישע · פורסם 6 ביוני 2026 · עודכן 28 בדצמבר 2026</p>
+      
     </div>
+  </section><section><div class="wrap layout"><article class="prose legacy"><p class="answer">תיקון 13 נכנס לתוקף באוגוסט 2025, אבל רוב בעלי העסקים עדיין לא יודעים מה בדיוק חל עליהם, ומה ההבדל בין חובות שחלות על כולם לבין חובות שחלות רק על חלק. מדריך זה מסביר את ההבחנה הזו, סעיף-סעיף.</p>
+<div class="toc">
+<b>תוכן עניינים</b>
+<ol>
+<li><a href="#what">מה זה תיקון 13 ולמה הוא חל עליך</a></li>
+<li><a href="#distinction">ההבחנה המרכזית: התאמה רגולטורית מול חובת DPO</a></li>
+<li><a href="#regulatory">חובות שחלות על כל עסק</a></li>
+<li><a href="#dpo">מתי חייבים למנות ממונה הגנת פרטיות</a></li>
+<li><a href="#penalties">עיצומים כספיים ותביעות</a></li>
+<li><a href="#mistakes">5 טעויות שעסקים עושים</a></li>
+<li><a href="#steps">צעדים מעשיים להתאמה</a></li>
+<li><a href="#faq">שאלות נפוצות</a></li>
+</ol>
+</div>
 
-
-    <!-- 1. WHAT -->
-    <h2 id="what">מה זה תיקון 13 ולמה הוא חל עליך</h2>
-    <p>
+<h2 id="what">מה זה תיקון 13 ולמה הוא חל עליך</h2>
+<p>
       תיקון 13 לחוק הגנת הפרטיות, התשמ"א-1981, הוא התיקון המקיף ביותר שנעשה לחוק מאז חקיקתו. התיקון נכנס לתוקף ב-14 באוגוסט 2025 והוא מטיל חובות חדשות על כל גורם שאוסף, מעבד או מחזיק מידע אישי.
     </p>
-    <p>
-      המילה "כל" היא המפתח. לא מדובר רק בחברות טכנולוגיה או בנקים. גם בעל מסעדה עם רשימת לקוחות באקסל, גם רואה חשבון עם תיקיות לקוחות, גם מאמן כושר עם קבוצת וואטסאפ — כל מי שמחזיק שם, טלפון, אימייל או כל פרט מזהה אחר של אדם, חייב לעמוד בדרישות החוק.
+<p>
+      המילה "כל" היא המפתח. לא מדובר רק בחברות טכנולוגיה או בנקים. גם בעל מסעדה עם רשימת לקוחות באקסל, גם רואה חשבון עם תיקיות לקוחות, גם מאמן כושר עם קבוצת וואטסאפ. כל מי שמחזיק שם, טלפון, אימייל או כל פרט מזהה אחר של אדם חייב לעמוד בדרישות החוק.
     </p>
-
-    <div class="highlight-box">
-      <strong>מה נחשב "מידע אישי" לפי החוק?</strong>
+<div class="callout">
+<strong>מה נחשב "מידע אישי" לפי החוק?</strong>
       כל נתון שמאפשר לזהות אדם: שם, מספר טלפון, כתובת אימייל, מספר תעודת זהות, כתובת מגורים, תמונה, כתובת IP, נתוני מיקום, ומידע על התנהגות גלישה.
     </div>
 
-
-    <!-- 2. DISTINCTION -->
-    <h2 id="distinction">ההבחנה המרכזית: התאמה רגולטורית מול חובת DPO</h2>
-    <p>
+<h2 id="distinction">ההבחנה המרכזית: התאמה רגולטורית מול חובת DPO</h2>
+<p>
       זו הנקודה שרוב בעלי העסקים מפספסים. החוק מבחין בין שתי רמות חובה:
     </p>
-
-    <h3>רמה 1 — התאמה רגולטורית (חלה על כולם)</h3>
-    <p>
-      כל עסק שאוסף מידע אישי חייב לעמוד בחובות בסיסיות: מדיניות פרטיות, באנר עוגיות, הודעות פרטיות, הסכמי עיבוד מול ספקים, ונוהל לטיפול בבקשות עיון ומחיקה. אלה חובות שחלות ביום הראשון, על כל עסק, ללא קשר לגודלו.
+<h3>רמה 1: התאמה רגולטורית (חלה על כולם)</h3>
+<p>
+      כל עסק שאוסף מידע אישי חייב לעמוד בחובות הבסיסיות של החוק: חובת הודעה לפי סעיף 11, זכות עיון (ס' 13) וזכות לבקש תיקון או מחיקה של מידע לא נכון (ס' 14). כדי לעמוד בהן, פרקטיקה מקובלת היא מדיניות פרטיות, הודעות פרטיות בטפסים, באנר עוגיות, הסכמים מול ספקים ונוהל לטיפול בבקשות. החובות חלות על כל עסק, בלי קשר לגודלו.
     </p>
 
-    <h3>רמה 2 — חובת מינוי ממונה הגנת פרטיות (DPO)</h3>
-    <p>
-      שכבה נוספת שחלה רק על גורמים מסוימים. מי שנכנס לקטגוריה הזו חייב למנות ממונה הגנת פרטיות — תפקיד עצמאי עם דרישות כשירות ספציפיות. אי-מינוי הוא הפרה עצמאית עם עיצום כספי נפרד.
+<h3>רמה 2: חובת מינוי ממונה הגנת פרטיות (DPO)</h3>
+<p>
+      שכבה נוספת שחלה רק על גורמים מסוימים. מי שנכנס לקטגוריה הזו חייב למנות ממונה הגנת פרטיות, תפקיד עצמאי עם דרישות כשירות ספציפיות. אי-מינוי הוא הפרה עצמאית עם עיצום כספי נפרד.
+    </p>
+<div class="callout warn">
+<strong>הטעות הנפוצה ביותר:</strong>
+      בעלי עסקים שמעלים מדיניות פרטיות גנרית מהאינטרנט וחושבים שהם מוגנים. מדיניות פרטיות שלא מתארת בדיוק מה העסק שלכם אוסף, למי הוא מעביר ואיך הוא מגן, לא שווה את הנייר שהיא כתובה עליו.
+    </div>
+
+<h2 id="regulatory">חובות שחלות על כל עסק</h2>
+<p>
+      אלה הצעדים שמומלץ לבצע בכל עסק, בלי קשר לסוגו או לגודלו:
     </p>
 
-    <div class="warning-box">
-      <strong>הטעות הנפוצה ביותר:</strong>
-      בעלי עסקים שמעלים מדיניות פרטיות גנרית מהאינטרנט וחושבים שהם מוגנים. מדיניות פרטיות שלא מתארת בדיוק מה העסק שלכם אוסף, למי מעביר, ואיך מגן — לא שווה את הנייר שהיא כתובה עליו.
+<h3>מדיניות פרטיות מותאמת</h3>
+<p>
+      מומלץ לפרסם באתר מדיניות פרטיות נגישה שמפרטת: אילו סוגי מידע נאספים, למה הם נאספים, כמה זמן הם נשמרים, למי הם מועברים, ומה זכויות המשתמש. המדיניות צריכה להיות ספציפית לעסק, לא תבנית גנרית.
+    </p>
+
+<h3>באנר עוגיות</h3>
+<p>
+      החוק אינו מזכיר עוגיות במפורש. כשעוגיות או פיקסלים אוספים מידע אישי, חלים הכללים הכלליים: חובת הודעה לפי סעיף 11 ודרישת הסכמה מדעת. הרשות להגנת הפרטיות פרסמה טיוטת גילוי דעת בנושא הסכמה. פרקטיקה מקובלת היא באנר עם שלוש אפשרויות: אישור, דחייה, והגדרות לפי קטגוריות. הבאנר מופיע לפני טעינת כלים כמו Google Analytics, Facebook Pixel או Hotjar.
+    </p>
+
+<h3>הודעת פרטיות בנקודות איסוף</h3>
+<p>
+      בכל טופס שאוסף מידע, כמו טופס צור קשר, הרשמה לניוזלטר או טופס ליד, צריכה להופיע הודעה שמסבירה מה המטרה, למי המידע יועבר, ומה זכויות המשתמש.
+    </p>
+<h3>הסכמי עיבוד מול ספקים חיצוניים</h3>
+<p>
+      מומלץ לחתום על הסכם עיבוד מידע עם כל ספק חיצוני שמקבל מידע אישי, כמו חברת ענן, שירות דיוור, מערכת CRM או סליקה. ההסכם מגדיר: סודיות, מטרות שימוש מותרות, חובת מחיקה, ואחריות.
+    </p>
+
+<h3>נוהל בקשות עיון ותיקון</h3>
+<p>
+      לכל אדם יש זכות עיון (ס' 13) וזכות לבקש תיקון או מחיקה של מידע לא נכון (ס' 14), במועדים שנקבעו בתקנות. מומלץ לקבוע נוהל כתוב לטיפול בבקשות.
+    </p>
+
+<div class="law-ref">
+<strong>מקור חקיקתי</strong>
+      הודעה: ס' 11. עיון: ס' 13. תיקון: ס' 14.
     </div>
 
 
-    <!-- 3. REGULATORY -->
-    <h2 id="regulatory">חובות שחלות על כל עסק</h2>
-    <p>
-      ללא קשר לסוג העסק או גודלו, תיקון 13 מחייב:
-    </p>
-
-    <h3>מדיניות פרטיות מותאמת</h3>
-    <p>
-      חובה לפרסם באתר מדיניות פרטיות נגישה שמפרטת: אילו סוגי מידע נאספים, למה הם נאספים, כמה זמן הם נשמרים, למי הם מועברים, ומה זכויות המשתמש. המדיניות חייבת להיות ספציפית לעסק — לא תבנית גנרית.
-    </p>
-
-    <h3>באנר עוגיות</h3>
-    <p>
-      כל אתר שמשתמש בעוגיות לא חיוניות — Google Analytics, Facebook Pixel, Hotjar, או כל כלי מעקב אחר — חייב לקבל הסכמה מפורשת מהמשתמש לפני הטעינה. הבאנר חייב לכלול שלוש אפשרויות: אישור, דחייה, והגדרות לפי קטגוריות.
-    </p>
-
-    <h3>הודעת פרטיות בנקודות איסוף</h3>
-    <p>
-      בכל טופס שאוסף מידע — טופס צור קשר, הרשמה לניוזלטר, טופס ליד — חייבת להופיע הודעה שמסבירה מה המטרה, למי המידע יועבר, ומה זכויות המשתמש.
-    </p>
-
-    <h3>הסכמי עיבוד מול ספקים חיצוניים</h3>
-    <p>
-      כל ספק חיצוני שמקבל מידע אישי — חברת ענן, שירות דיוור, מערכת CRM, סליקה — חייב לחתום על הסכם עיבוד מידע. ההסכם מגדיר: סודיות, מטרות שימוש מותרות, חובת מחיקה, ואחריות.
-    </p>
-
-    <h3>נוהל בקשות עיון ומחיקה</h3>
-    <p>
-      לכל אדם הזכות לבקש לעיין במידע שנאסף עליו, לתקן אותו, או למחוק אותו. העסק חייב לטפל בבקשה תוך 30 יום. היעדר נוהל כתוב = הפרה.
-    </p>
-
-    <div class="law-ref">
-      <strong>מקור חקיקתי</strong>
-      מדיניות פרטיות: תיקון 13, פרק 7. באנר עוגיות: פרק 8. הודעת פרטיות: סעיף 11 + פרק 9. הסכמי עיבוד: פרק 10. עיון ומחיקה: סעיפים 13-14.
-    </div>
-
-
-    <!-- 4. DPO -->
-    <h2 id="dpo">מתי חייבים למנות ממונה הגנת פרטיות (DPO)</h2>
-    <p>
+<h2 id="dpo">מתי חייבים למנות ממונה הגנת פרטיות (DPO)</h2>
+<p>
       סעיף 17ב1 לחוק קובע ארבע קטגוריות שבהן חלה חובת מינוי ממונה הגנת פרטיות:
     </p>
+<table>
+<thead>
+<tr>
+<th>קטגוריה</th>
+<th>סעיף</th>
+<th>דוגמאות</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>גוף ציבורי</td>
+<td>17ב1(א)(1)</td>
+<td>עירייה, מועצה אזורית, חברה ממשלתית, עמותה ציבורית</td>
+</tr>
+<tr>
+<td>מסירה או סחר במידע</td>
+<td>17ב1(א)(2)</td>
+<td>חברות דאטה, מוכרי רשימות, מתווכי מידע</td>
+</tr>
+<tr>
+<td>ניטור שוטף או פרופיילינג</td>
+<td>17ב1(א)(3)</td>
+<td>אפליקציות מעקב, מצלמות אבטחה בהיקף, פרסום ממוקד</td>
+</tr>
+<tr>
+<td>עיבוד מידע רגיש כעיסוק מרכזי</td>
+<td>17ב1(א)(4)</td>
+<td>קליניקות, בתי חולים, חברות ביטוח, משרדי רווחה</td>
+</tr>
+</tbody>
+</table>
+<h3>מה נדרש מהממונה?</h3>
+<ul>
+<li>לפי סעיף 17ב3, ידע מעמיק בדיני הגנת הפרטיות</li>
+<li>הבנה הולמת בטכנולוגיה ובאבטחת מידע, והיכרות עם פעילות הגוף</li>
+<li>אסור שיחזיק בתפקיד נוסף שעלול ליצור ניגוד עניינים</li>
+<li>הוא מדווח למנכ"ל או למי שכפוף לו ישירות</li>
+<li>הוא יכול להיות גורם חיצוני</li>
+</ul>
 
-    <table>
-      <thead>
-        <tr>
-          <th>קטגוריה</th>
-          <th>סעיף</th>
-          <th>דוגמאות</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>גוף ציבורי</td>
-          <td>17ב1(א)(1)</td>
-          <td>עירייה, מועצה אזורית, חברה ממשלתית, עמותה ציבורית</td>
-        </tr>
-        <tr>
-          <td>מסירה או סחר במידע</td>
-          <td>17ב1(א)(2)</td>
-          <td>חברות דאטה, מוכרי רשימות, מתווכי מידע</td>
-        </tr>
-        <tr>
-          <td>ניטור שוטף או פרופיילינג</td>
-          <td>17ב1(א)(3)</td>
-          <td>אפליקציות מעקב, מצלמות אבטחה בהיקף, פרסום ממוקד</td>
-        </tr>
-        <tr>
-          <td>עיבוד מידע רגיש כעיסוק מרכזי</td>
-          <td>17ב1(א)(4)</td>
-          <td>קליניקות, בתי חולים, חברות ביטוח, משרדי רווחה</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>מה נדרש מהממונה?</h3>
-    <ul>
-      <li>תושב ישראל</li>
-      <li>הכשרה מקצועית של לפחות 40 שעות בתחום הגנת פרטיות</li>
-      <li>ללא ניגוד עניינים עם תפקידו</li>
-      <li>גישה ישירה להנהלה</li>
-      <li>עצמאות מקצועית — לא ניתן לפטרו בגלל עמדותיו המקצועיות</li>
-    </ul>
-
-    <div class="highlight-box">
-      <strong>DPO חיצוני — האפשרות שרוב העסקים לא מכירים</strong>
-      החוק מאפשר למנות ממונה הגנת פרטיות חיצוני — עורך דין או יועץ שמשמש כ-DPO לעסק ללא העסקה ישירה. זה פתרון יעיל לעסקים שחייבים DPO אבל לא בהיקף שמצדיק משרה פנימית.
+<div class="callout">
+<strong>DPO חיצוני: האפשרות שרוב העסקים לא מכירים</strong>
+      החוק מאפשר למנות ממונה הגנת פרטיות חיצוני, עורך דין או יועץ שמשמש כ-DPO לעסק בלי העסקה ישירה. זה פתרון יעיל לעסקים שחייבים DPO אבל לא בהיקף שמצדיק משרה פנימית.
     </div>
 
-
-    <!-- 5. PENALTIES -->
-    <h2 id="penalties">עיצומים כספיים ותביעות</h2>
-    <p>
+<h2 id="penalties">עיצומים כספיים ותביעות</h2>
+<p>
       תיקון 13 הכניס שני מנגנוני אכיפה שלא היו קיימים בצורה אפקטיבית לפני כן:
     </p>
-
-    <h3>עיצומים כספיים מנהליים</h3>
-    <p>
-      רשות הפרטיות רשאית להטיל עיצומים כספיים ללא צורך בהליך פלילי:
+<h3>עיצומים כספיים מנהליים</h3>
+<p>
+      הרשות להגנת הפרטיות רשאית להטיל עיצומים כספיים בלי צורך בהליך פלילי:
     </p>
-    <ul>
-      <li>עד 5% מהמחזור השנתי של העסק</li>
-      <li>עיצום נפרד לכל הפרה — כלומר, אם חסרה מדיניות פרטיות וגם אין באנר עוגיות, זה שני עיצומים נפרדים</li>
-    </ul>
+<ul>
+<li>העיצומים הם בסכומים שנקבעו בחוק. ראש הרשות מפחית עיצום שעולה על 5% ממחזור העסקאות, לבקשת המפר.</li>
+<li>לעסק זעיר או קטן יש תקרות מופחתות (התוספת החמישית לחוק).</li>
+</ul>
 
-    <h3>תביעות אזרחיות ללא הוכחת נזק</h3>
-    <p>
-      כל אדם שנפגע מהפרה רשאי לתבוע פיצוי של עד 10,000 ש"ח ללא צורך להוכיח נזק ממשי (ובהפרה מכוונת — כפל פיצוי). מספיק להוכיח שהייתה הפרה. בתביעה ייצוגית, הסכומים מצטברים.
+<h3>פיצויים לדוגמה בלי הוכחת נזק</h3>
+<p>
+      החוק מאפשר לבית המשפט לפסוק פיצויים לדוגמה של עד 10,000 ש"ח, בלי הוכחת נזק, רק על הפרות מסוימות שמפורטות בסעיף 15א, כמו סירוב לבקשת עיון. בחלקן התנאי הוא פנייה מוקדמת וחלוף זמן.
     </p>
 
-    <div class="warning-box">
-      <strong>חשוב להבין:</strong>
-      אי-ידיעה אינה הגנה. עסק שלא ידע על החובות ולא עמד בהן — חשוף בדיוק כמו עסק שהתעלם מהן במכוון.
+<div class="callout warn">
+<strong>חשוב להבין:</strong>
+      אי-ידיעה אינה הגנה. עסק שלא ידע על החובות ולא עמד בהן חשוף לאכיפה.
     </div>
 
-
-    <!-- 6. MISTAKES -->
-    <h2 id="mistakes">5 טעויות שעסקים עושים</h2>
-
-    <h3>1. מדיניות פרטיות גנרית</h3>
-    <p>
-      מדיניות שהורדה מהאינטרנט ומתארת עסק דמיוני לא עונה על דרישות החוק. המדיניות חייבת לתאר בדיוק מה העסק שלכם אוסף, למה, ממי, לכמה זמן, ולמי מעביר.
+<h2 id="mistakes">5 טעויות שעסקים עושים</h2>
+<h3>1. מדיניות פרטיות גנרית</h3>
+<p>
+      מדיניות שהורדה מהאינטרנט ומתארת עסק דמיוני לא משקפת את העסק שלכם. המדיניות צריכה לתאר בדיוק מה העסק שלכם אוסף, למה, ממי, לכמה זמן, ולמי הוא מעביר.
+    </p>
+<h3>2. באנר עוגיות חלקי</h3>
+<p>
+      באנר שאומר "אנחנו משתמשים בעוגיות, לחצו אישור" לא עומד בפרקטיקה המקובלת. חסרה אפשרות דחייה, חסרות הגדרות לפי קטגוריות (הכרחיות, אנליטיות, שיווקיות), וחסר מנגנון שבאמת חוסם טעינת סקריפטים לפני ההסכמה.
     </p>
 
-    <h3>2. באנר עוגיות חלקי</h3>
-    <p>
-      באנר שאומר "אנחנו משתמשים בעוגיות, לחצו אישור" — לא מספיק. חסרה אפשרות דחייה, חסרות הגדרות לפי קטגוריות (הכרחיות, אנליטיות, שיווקיות), וחסר מנגנון שבאמת חוסם טעינת סקריפטים לפני ההסכמה.
+<h3>3. התעלמות מספקים חיצוניים</h3>
+<p>
+      הרבה עסקים משתמשים ב-Google Analytics, Mailchimp, Monday וסליקת אשראי, ולא חתמו על הסכם עיבוד מידע עם אף אחד מהם. מומלץ לחתום על הסכם עם כל ספק שמקבל מידע אישי.
     </p>
 
-    <h3>3. התעלמות מספקים חיצוניים</h3>
-    <p>
-      הרבה עסקים משתמשים ב-Google Analytics, Mailchimp, Monday, סליקת אשראי — ולא חתמו על הסכם עיבוד מידע עם אף אחד מהם. כל ספק שמקבל מידע אישי חייב הסכם.
+<h3>4. אין נוהל לבקשות עיון ותיקון</h3>
+<p>
+      לקוח שולח אימייל "תמחקו את כל המידע עליי", ואין נוהל, אין אחראי, אין לוח זמנים. החוק נותן זכות עיון (ס' 13) וזכות לבקש תיקון או מחיקה של מידע לא נכון (ס' 14), במועדים שנקבעו בתקנות. בלי נוהל כתוב, קשה לעמוד במועדים.
     </p>
 
-    <h3>4. אין נוהל לבקשות מחיקה</h3>
-    <p>
-      לקוח שולח אימייל "תמחקו את כל המידע עליי" — ואין נוהל, אין אחראי, אין לוח זמנים. תוך 30 יום חייבים לתת מענה. בלי נוהל כתוב, זו הפרה מובנית.
+<h3>5. חובת DPO שלא מזוהה</h3>
+<p>
+      עסקים שמבצעים ניטור שוטף (מצלמות, אנליטיקס מתקדם, פרסום ממוקד) או מעבדים מידע רגיש, ולא יודעים שהם חייבים DPO. אי-מינוי הוא הפרה עצמאית.
     </p>
 
-    <h3>5. חובת DPO שלא מזוהה</h3>
-    <p>
-      עסקים שמבצעים ניטור שוטף (מצלמות, אנליטיקס מתקדם, פרסום ממוקד) או מעבדים מידע רגיש — ולא יודעים שהם חייבים DPO. אי-מינוי הוא הפרה עצמאית.
-    </p>
-
-
-    <!-- 7. STEPS -->
-    <h2 id="steps">צעדים מעשיים להתאמה</h2>
-    <p>
+<h2 id="steps">צעדים מעשיים להתאמה</h2>
+<p>
       ציות לתיקון 13 לא חייב להיות מורכב. הנה סדר העדיפויות:
     </p>
-    <ol>
-      <li><strong>אבחון מצב</strong> — בדקו מה אתם אוספים, מאיפה, ממי, לאן מעבירים, ומה כבר קיים. זה השלב הכי חשוב.</li>
-      <li><strong>מדיניות פרטיות מותאמת</strong> — לא תבנית. מסמך שמתאר את העסק שלכם בדיוק.</li>
-      <li><strong>באנר עוגיות תקני</strong> — עם חסימה טכנית אמיתית של סקריפטים לפני הסכמה.</li>
-      <li><strong>הודעות פרטיות בטפסים</strong> — בכל נקודה שאוספים מידע.</li>
-      <li><strong>הסכמי עיבוד עם ספקים</strong> — רשימת ספקים + הסכם לכל אחד.</li>
-      <li><strong>נוהל עיון ומחיקה</strong> — מי מטפל, תוך כמה זמן, איך מתעדים.</li>
-      <li><strong>בדיקת חובת DPO</strong> — האם אתם נכנסים לאחת מארבע הקטגוריות.</li>
-    </ol>
-
-    <div class="highlight-box">
-      <strong>כמה זמן לוקח?</strong>
-      עסק קטן עם אתר וטופס צור קשר — ניתן להתאים תוך ימים. עסק עם ספקים חיצוניים, CRM, ושיווק דיגיטלי — שבוע עד שבועיים. גוף שחייב DPO — תהליך ממושך יותר שכולל מיפוי מאגרים, הדרכת עובדים, ותוכנית ציות.
+<ol>
+<li><strong>אבחון מצב</strong>: בדקו מה אתם אוספים, מאיפה, ממי, לאן מעבירים, ומה כבר קיים. זה השלב הכי חשוב.</li>
+<li><strong>מדיניות פרטיות מותאמת</strong>: לא תבנית. מסמך שמתאר את העסק שלכם בדיוק.</li>
+<li><strong>באנר עוגיות תקני</strong>: עם חסימה טכנית אמיתית של סקריפטים לפני הסכמה.</li>
+<li><strong>הודעות פרטיות בטפסים</strong>: בכל נקודה שאוספים מידע.</li>
+<li><strong>הסכמי עיבוד עם ספקים</strong>: רשימת ספקים והסכם לכל אחד.</li>
+<li><strong>נוהל עיון ותיקון</strong>: מי מטפל, תוך כמה זמן, איך מתעדים.</li>
+<li><strong>בדיקת חובת DPO</strong>: האם אתם נכנסים לאחת מארבע הקטגוריות.</li>
+</ol>
+<div class="callout">
+<strong>כמה זמן לוקח?</strong>
+      עסק קטן עם אתר וטופס צור קשר: אפשר להתאים תוך ימים. עסק עם ספקים חיצוניים, CRM ושיווק דיגיטלי: שבוע עד שבועיים. גוף שחייב DPO: תהליך ממושך יותר, שכולל מיפוי מאגרים, הדרכת עובדים ותוכנית ציות.
     </div>
 
+<h2 id="faq">שאלות נפוצות</h2>
+<details><summary>מה זה תיקון 13 לחוק הגנת הפרטיות?</summary>
 
-    <!-- 8. FAQ -->
-    <h2 id="faq">שאלות נפוצות</h2>
+<p>תיקון 13 הוא התיקון המקיף ביותר שנעשה לחוק הגנת הפרטיות, התשמ"א-1981. התיקון נכנס לתוקף ב-14 באוגוסט 2025 ומטיל חובות חדשות על כל גורם שאוסף, מעבד או מחזיק מידע אישי, כולל עסקים קטנים.</p>
+</details>
+<details><summary>האם תיקון 13 חל על עסקים קטנים?</summary>
 
-    <div class="faq-item">
-      <div class="faq-q">מה זה תיקון 13 לחוק הגנת הפרטיות?</div>
-      <p>תיקון 13 הוא התיקון המקיף ביותר שנעשה לחוק הגנת הפרטיות, התשמ"א-1981. התיקון נכנס לתוקף ב-14 באוגוסט 2025 ומטיל חובות חדשות על כל גורם שאוסף, מעבד או מחזיק מידע אישי — כולל עסקים קטנים.</p>
-    </div>
+<p>כן. תיקון 13 חל על כל מי שמחזיק מידע אישי, גם אם מדובר ברשימת לקוחות באקסל, קבוצת וואטסאפ, או טופס צור קשר באתר. אין סף מינימלי של גודל עסק.</p>
+</details>
+<details><summary>מתי חייבים למנות ממונה הגנת פרטיות (DPO)?</summary>
 
-    <div class="faq-item">
-      <div class="faq-q">האם תיקון 13 חל על עסקים קטנים?</div>
-      <p>כן. תיקון 13 חל על כל מי שמחזיק מידע אישי — גם אם מדובר ברשימת לקוחות באקסל, קבוצת וואטסאפ, או טופס צור קשר באתר. אין סף מינימלי של גודל עסק.</p>
-    </div>
+<p>חובת מינוי DPO חלה על ארבע קטגוריות: גופים ציבוריים (סעיף 17ב1(א)(1)), גורמים שמוסרים או סוחרים במידע (17ב1(א)(2)), גורמים שמבצעים ניטור שוטף או פרופיילינג (17ב1(א)(3)), וגורמים שעיבוד מידע רגיש הוא עיסוקם המרכזי (17ב1(א)(4)).</p>
+</details>
+<details><summary>מה העיצומים הכספיים בגין הפרת תיקון 13?</summary>
 
-    <div class="faq-item">
-      <div class="faq-q">מתי חייבים למנות ממונה הגנת פרטיות (DPO)?</div>
-      <p>חובת מינוי DPO חלה על ארבע קטגוריות: גופים ציבוריים (סעיף 17ב1(א)(1)), גורמים שמוסרים או סוחרים במידע (17ב1(א)(2)), גורמים שמבצעים ניטור שוטף או פרופיילינג (17ב1(א)(3)), וגורמים שעיבוד מידע רגיש הוא עיסוקם המרכזי (17ב1(א)(4)).</p>
-    </div>
+<p>הרשות רשאית להטיל עיצומים כספיים בסכומים שנקבעו בחוק. ראש הרשות מפחית עיצום שעולה על 5% ממחזור העסקאות, לבקשת המפר. לעסק זעיר או קטן יש תקרות מופחתות (התוספת החמישית לחוק). בנוסף, החוק מאפשר לבית המשפט לפסוק פיצויים לדוגמה של עד 10,000 ש"ח, בלי הוכחת נזק, רק על הפרות מסוימות שמפורטות בסעיף 15א, כמו סירוב לבקשת עיון. בחלקן התנאי הוא פנייה מוקדמת וחלוף זמן.</p>
 
-    <div class="faq-item">
-      <div class="faq-q">מה העיצומים הכספיים בגין הפרת תיקון 13?</div>
-      <p>עיצומים כספיים של עד 5% מהמחזור השנתי. בנוסף, ניתן לתבוע פיצוי של עד 10,000 ש"ח ללא הוכחת נזק לכל הפרה (כפל בהפרה מכוונת) — ובתביעה ייצוגית הסכומים מצטברים.</p>
-    </div>
+</details>
+<details><summary>מה ההבדל בין התאמה רגולטורית לבין חובת DPO?</summary>
 
-    <div class="faq-item">
-      <div class="faq-q">מה ההבדל בין התאמה רגולטורית לבין חובת DPO?</div>
-      <p>התאמה רגולטורית חלה על כל עסק: מדיניות פרטיות, באנר עוגיות, הודעות פרטיות, הסכמי עיבוד עם ספקים. חובת DPO היא שכבה נוספת שחלה רק על גופים מסוימים — ציבוריים, סוחרי מידע, מנטרים, ומעבדי מידע רגיש בהיקף.</p>
-    </div>
+<p>התאמה רגולטורית חלה על כל עסק: חובת הודעה (ס' 11) וזכויות עיון ותיקון (ס' 13-14). בפועל, פרקטיקה מקובלת היא גם מדיניות פרטיות, באנר עוגיות והסכמים עם ספקים. חובת DPO היא שכבה נוספת שחלה רק על גופים מסוימים: ציבוריים, סוחרי מידע, מנטרים, ומעבדי מידע רגיש בהיקף.</p>
 
-    <div class="faq-item">
-      <div class="faq-q">מה נדרש לציות בסיסי לתיקון 13?</div>
-      <p>ציות בסיסי כולל: פרסום מדיניות פרטיות מותאמת באתר, באנר עוגיות עם אישור/דחייה/הגדרות, הודעת פרטיות בכל טופס שאוסף מידע, הסכמי עיבוד עם ספקים חיצוניים, ונוהל לטיפול בבקשות עיון ומחיקה תוך 30 יום.</p>
-    </div>
+</details>
+<details><summary>מה נדרש לציות בסיסי לתיקון 13?</summary>
 
-    <div class="faq-item">
-      <div class="faq-q">האם אפשר למנות DPO חיצוני?</div>
-      <p>כן. החוק מאפשר מינוי ממונה הגנת פרטיות חיצוני — עורך דין או יועץ פרטיות שמשמש כ-DPO ללא העסקה ישירה. זה פתרון מקובל לעסקים שחייבים DPO אבל לא בהיקף שמצדיק משרה פנימית.</p>
-    </div>
+<p>ציות בסיסי כולל הודעת פרטיות בכל טופס שאוסף מידע (ס' 11), ונוהל לטיפול בבקשות עיון ותיקון (ס' 13-14) במועדים שנקבעו בתקנות. מומלץ גם לפרסם מדיניות פרטיות מותאמת, להציב באנר עוגיות עם אישור, דחייה והגדרות, ולחתום על הסכמי עיבוד עם ספקים חיצוניים.</p>
 
-    <div class="faq-item">
-      <div class="faq-q">מה קורה אם לא עומדים בדרישות?</div>
-      <p>רשות הפרטיות רשאית להטיל עיצומים כספיים מנהליים ללא הליך פלילי. כל אדם שנפגע רשאי לתבוע פיצוי ללא הוכחת נזק. אי-ידיעה אינה הגנה — ההפרה עצמה מספיקה.</p>
-    </div>
+</details>
+<details><summary>האם אפשר למנות DPO חיצוני?</summary>
 
-    <div class="faq-item">
-      <div class="faq-q">האם קבוצת וואטסאפ של לקוחות נחשבת מאגר מידע?</div>
-      <p>כן. כל אוסף מסודר של פרטים מזהים — כולל קבוצת וואטסאפ, אקסל, או אפילו פנקס טלפונים — עשוי להיחשב כמאגר מידע לפי החוק ולחייב עמידה בחובות תיקון 13.</p>
-    </div>
+<p>כן. החוק מאפשר מינוי ממונה הגנת פרטיות חיצוני, עורך דין או יועץ פרטיות שמשמש כ-DPO בלי העסקה ישירה. זה פתרון מקובל לעסקים שחייבים DPO אבל לא בהיקף שמצדיק משרה פנימית.</p>
+</details>
+<details><summary>מה קורה אם לא עומדים בדרישות?</summary>
+
+<p>הרשות להגנת הפרטיות רשאית להטיל עיצומים כספיים מנהליים בלי הליך פלילי. על הפרות מסוימות שמפורטות בסעיף 15א, בית המשפט רשאי לפסוק פיצויים לדוגמה בלי הוכחת נזק. אי-ידיעה אינה הגנה.</p>
+
+</details>
+<details><summary>האם קבוצת וואטסאפ של לקוחות נחשבת מאגר מידע?</summary>
+
+<p>כן. כל אוסף מסודר של פרטים מזהים, כולל קבוצת וואטסאפ, אקסל, או אפילו פנקס טלפונים, עשוי להיחשב מאגר מידע לפי החוק ולחייב עמידה בחובות תיקון 13.</p>
+</details>
 
 
-    <!-- CTA -->
-    <div class="cta-box">
-      <h2>רוצים לדעת מה חל עליכם?</h2>
-      <p>כלי בדיקה ללא עלות שסורק את האתר שלכם ומאבחן תוך דקה: האם אתם חייבים רק התאמה רגולטורית או גם מינוי DPO.</p>
-      <a href="https://privacy-shield-nine.vercel.app" class="cta-btn">בדקו עכשיו — ללא עלות</a>
-    </div>
 
-    <!-- Related -->
-    <div style="margin:40px 0 12px; padding:20px 24px; background:#f5f3ef; border-right:4px solid #c9a84c; border-radius:0 8px 8px 0;">
-      <p style="margin:0 0 8px; font-size:0.85rem; color:#888;">קראו גם ←</p>
-      <a href="landing-privacy.html" style="color:#0d1b2e; font-weight:700; font-size:1.05rem; text-decoration:none;">
-        בדיקת ציות לתיקון 13 — כלי אבחון מקוון
+<div>
+<p>קראו גם ←</p>
+<a href="landing-privacy.html">
+        בדיקת ציות לתיקון 13: כלי אבחון מקוון
       </a>
-      <p style="margin:8px 0 0; font-size:0.9rem; color:#555;">סריקה טכנולוגית + אבחון מקצועי של עורך דין. ללא עלות, ללא הרשמה.</p>
-    </div>
-    <div style="margin:0 0 12px; padding:20px 24px; background:#f5f3ef; border-right:4px solid #c9a84c; border-radius:0 8px 8px 0;">
-      <a href="article-tzavaah.html" style="color:#0d1b2e; font-weight:700; font-size:1.05rem; text-decoration:none;">
+<p>כלי לבדיקה ראשונית: סריקה טכנולוגית ואבחון ראשוני של עורך דין.</p>
+</div>
+<div>
+<a href="article-tzavaah.html">
         כתיבת צוואה בישראל: המדריך המלא
       </a>
-      <p style="margin:8px 0 0; font-size:0.9rem; color:#555;">מה קורה אם אין צוואה? סוגי צוואות, טעויות נפוצות, ואיך להתחיל.</p>
-    </div>
-    <div style="margin:0 0 40px; padding:20px 24px; background:#f5f3ef; border-right:4px solid #c9a84c; border-radius:0 8px 8px 0;">
-      <a href="landing-yipui-koach.html" style="color:#0d1b2e; font-weight:700; font-size:1.05rem; text-decoration:none;">
-        ייפוי כוח מתמשך — הגנה על הרצון שלכם
+<p>מה קורה אם אין צוואה? סוגי צוואות, טעויות נפוצות, ואיך להתחיל.</p>
+</div>
+<div>
+<a href="landing-yipui-koach.html">
+        ייפוי כוח מתמשך: הגנה על הרצון שלכם
       </a>
-      <p style="margin:8px 0 0; font-size:0.9rem; color:#555;">עריכת מסמכים משפטיים שמגנים על רצונכם גם כשאתם לא יכולים להחליט בעצמכם.</p>
-    </div>
-
-    <!-- Author -->
-    <div class="author-box">
-      <div class="author-info">
-        <h4>אלון אלישע, עורך דין</h4>
-        <p>משרד עורכי דין אלישע | משפט אזרחי-מסחרי, הגנת פרטיות, אנרגיה</p>
-        <p>054-9260698 | elisha-law.com</p>
+<p>עריכת מסמכים משפטיים שמגנים על רצונכם גם כשאתם לא יכולים להחליט בעצמכם.</p>
+</div>
+<div class="cta-band"><p>צריכים עזרה עם המקרה שלכם? ספרו לי בקצרה מה קרה.</p><div class="ctas"><a class="btn btn-d" href="tel:+972549260698"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>דברו איתי</a><a class="btn btn-s on-light" href="https://wa.me/972549260698" target="_blank" rel="noopener">וואטסאפ</a></div></div><nav class="related" aria-label="להמשך קריאה"><h2>להמשך קריאה</h2><ul><li><a href="landing-privacy.html">תחום העיסוק: פרטיות ותיקון 13</a></li><li><a href="article-dpo-obligation.html">חובת מינוי ממונה הגנת פרטיות: מי חייב</a></li><li><a href="article-cookie-banner.html">באנר עוגיות לאתר</a></li></ul></nav><div class="author"><picture><source type="image/webp" srcset="img/alon-elisha-480.webp"><img src="img/alon-elisha-480.jpg" width="84" height="84" alt="עו״ד אלון אלישע" loading="lazy"></picture><div><b>עו״ד אלון אלישע</b><p>עורך דין אזרחי מסחרי בהרצליה. ממונה אנרגיה מוסמך (משרד האנרגיה, 2026) ומפתח AI (האוניברסיטה העברית, 2026). מלווה עסקים, גופים ציבוריים ולקוחות פרטיים.</p><a href="about.html">עוד עליי</a> · <a href="https://www.linkedin.com/in/alon-elisha-b019ba149/" target="_blank" rel="noopener">לינקדאין</a></div></div><p class="note-box">המידע כללי ואינו מהווה ייעוץ משפטי.</p></article><aside class="side" aria-label="מידע נוסף"><div class="box"><h2>התחום</h2><ul><li><a href="landing-privacy.html">פרטיות ותיקון 13</a></li></ul></div><div class="box cta"><h2>שאלה על המקרה שלכם?</h2><a class="btn btn-p" href="tel:+972549260698"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>054-9260698</a><a class="btn btn-s" href="https://wa.me/972549260698" target="_blank" rel="noopener">וואטסאפ</a></div></aside></div></section>
+  <section class="contact" id="contact" aria-labelledby="ct-h">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">צור קשר</span>
+        <h2 id="ct-h" class="h2">ספרו לי מה קרה.</h2>
+        <p class="lead">אפשר להתקשר, לשלוח הודעה או להשאיר פרטים. אחזור אליכם.</p>
+        <div class="ways">
+          <a href="tel:+972549260698"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>054-9260698</a>
+          <a href="https://wa.me/972549260698" target="_blank" rel="noopener">וואטסאפ</a>
+          <a href="mailto:alonelisha3@gmail.com">alonelisha3@gmail.com</a>
+        </div>
+        <p style="margin-top:18px;color:var(--muted)">משרד עורכי דין אלון אלישע · הרצליה</p>
+        <button class="map-btn" type="button" data-map>הצגת מפה (Google Maps)</button>
+        <div class="map"></div>
       </div>
+      <form class="lead-form" novalidate data-form="תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל">
+        <label for="f-name">שם</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-phone">טלפון</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        <label for="f-msg">מה קרה? (לא חובה)</label>
+        <textarea id="f-msg" name="message"></textarea>
+        <label class="agree"><input type="checkbox" name="consent" required> <span>אני מסכים/ה שהפרטים ישמשו רק כדי לחזור אליי, לפי <a href="privacy-policy.html">מדיניות הפרטיות</a>.</span></label>
+        <input type="hidden" name="_subject" value="פנייה מהאתר: תיקון 13 לחוק הגנת הפרטיות: המדריך המלא לבעלי עסקים בישראל">
+        <input type="hidden" name="page" value="">
+        <button class="btn btn-d" type="submit" style="width:100%;margin-top:8px">שליחה</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
-
-  </article>
-
-  <footer>
-    <p>© 2026 משרד עורכי דין אלישע | <a href="https://elisha-law.com">elisha-law.com</a> | 054-9260698</p>
-  </footer>
-
+  </section></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 משרד עורכי דין אלון אלישע · מ.ר. 97788 · הרצליה · <a href="tel:+972549260698">054-9260698</a></span>
+    <nav aria-label="משני">
+      <a href="https://www.linkedin.com/in/alon-elisha-b019ba149/" target="_blank" rel="noopener">לינקדאין</a>
+      <a href="https://www.facebook.com/profile.php?id=61579276704370" target="_blank" rel="noopener">פייסבוק</a>
+      <a href="https://www.instagram.com/alon_elisha/" target="_blank" rel="noopener">אינסטגרם</a>
+      <a href="privacy-policy.html">מדיניות פרטיות</a>
+      <a href="terms.html">תנאי שימוש</a>
+      <a href="accessibility.html">הצהרת נגישות</a>
+      <a href="#" data-cookie-settings>הגדרות עוגיות</a>
+    </nav>
+  </div>
+</footer>
+<div class="bar" aria-label="יצירת קשר מהירה">
+  <a class="c" href="tel:+972549260698"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>התקשרו</a>
+  <a class="w" href="https://wa.me/972549260698" target="_blank" rel="noopener">וואטסאפ</a>
+</div>
+<script src="site.js" defer></script>
+<script src="consent.js" data-ga defer></script>
 </body>
 </html>
