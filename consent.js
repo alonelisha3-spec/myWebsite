@@ -78,12 +78,12 @@
   var css = '' +
     '#elck{position:fixed;inset:auto 0 0 0;z-index:10050;background:#fff;color:#1b2333;border-top:3px solid #c8a96e;' +
     'box-shadow:0 -6px 24px rgba(7,13,31,.18);font-family:Heebo,Arial,sans-serif;direction:rtl;text-align:right}' +
-    '#elck .in{max-width:880px;margin:0 auto;padding:16px 20px}' +
+    '#elck .ck-in{max-width:880px;margin:0 auto;padding:16px 20px}' +
     '#elck p{margin:0 0 12px;font-size:15px;line-height:1.6}' +
     '#elck a{color:#0b2a55;text-decoration:underline}' +
-    '#elck .row{display:flex;flex-wrap:wrap;gap:8px}' +
-    '#elck button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:8px;cursor:pointer;border:2px solid #0b2a55}' +
-    '#elck .p{background:#0b2a55;color:#fff}#elck .s{background:#fff;color:#0b2a55}' +
+    '#elck .ck-row{display:flex;flex-wrap:wrap;gap:8px}' +
+    '#elck button::after,#elck div::after{content:none!important}#elck button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 18px;border-radius:8px;cursor:pointer;border:2px solid #0b2a55}' +
+    '#elck .ck-p{background:#0b2a55;color:#fff}#elck .ck-s{background:#fff;color:#0b2a55}' +
     '#elck button:focus-visible,#elck input:focus-visible{outline:3px solid #c8a96e;outline-offset:2px}' +
     '#elck fieldset{border:1px solid #d8d2c2;border-radius:8px;margin:0 0 12px;padding:10px 14px}' +
     '#elck legend{font-weight:700;padding:0 6px}' +
@@ -97,20 +97,20 @@
     var box = document.createElement('div');
     box.id = 'elck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'הגדרות עוגיות'); box.hidden = true;
     box.innerHTML =
-      '<div class="in">' +
+      '<div class="ck-in">' +
       '<p>האתר משתמש בעוגיות חיוניות כדי לפעול. ' +
       (hasMarketing ? 'בעוגיות למדידה ולשיווק ' : 'בעוגיות למדידה ') +
       'נשתמש רק אם תאשרו. אפשר לשנות את הבחירה בכל עת בקישור "הגדרות עוגיות" בתחתית הדף.</p>' +
-      '<div class="set" hidden><fieldset><legend>בחירת עוגיות</legend>' +
+      '<div class="ck-set" hidden><fieldset><legend>בחירת עוגיות</legend>' +
       '<label><input type="checkbox" checked disabled> <span><b>חיוניות</b>. שמירת הבחירה שלכם ותפקוד האתר. תמיד פעילות.</span></label>' +
       '<label><input type="checkbox" id="elck-a"> <span><b>מדידה</b>. Google Analytics, כדי להבין אילו דפים עוזרים לגולשים.</span></label>' +
       (hasMarketing ? '<label><input type="checkbox" id="elck-m"> <span><b>שיווק</b>. Google Ads ו-Meta, כדי למדוד מודעות.</span></label>' : '') +
       '</fieldset></div>' +
-      '<div class="row">' +
-      '<button type="button" class="p" data-a="all">אישור הכול</button>' +
-      '<button type="button" class="s" data-a="none">דחייה</button>' +
-      '<button type="button" class="s" data-a="open">הגדרות</button>' +
-      '<button type="button" class="p" data-a="save" hidden>שמירת הבחירה</button>' +
+      '<div class="ck-row">' +
+      '<button type="button" class="ck-p" data-a="all">אישור הכול</button>' +
+      '<button type="button" class="ck-s" data-a="none">דחייה</button>' +
+      '<button type="button" class="ck-s" data-a="open">הגדרות</button>' +
+      '<button type="button" class="ck-p" data-a="save" hidden>שמירת הבחירה</button>' +
       '</div></div>';
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
@@ -131,7 +131,7 @@
   function hide() { var b = document.getElementById('elck'); if (b) b.hidden = true; }
   function openSettings() {
     var b = build(); b.hidden = false;
-    b.querySelector('.set').hidden = false;
+    b.querySelector('.ck-set').hidden = false;
     b.querySelector('[data-a="open"]').hidden = true;
     b.querySelector('[data-a="save"]').hidden = false;
     var c = consent || {};
