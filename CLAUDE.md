@@ -8,13 +8,15 @@ Static Hebrew RTL site for Alon Elisha Law Office, Herzliya. Plain HTML/CSS/JS, 
 - `netlify.toml`, `netlify/`, `.vercel/` are leftovers from earlier hosting; the live site does not use them.
 
 ## Structure
-- New pages are generated: `python .github/site/build.py` (content in `.github/site/content.py`, home page source in `.github/site/home-source.html`, articles source `.github/site/articles-source.md`). Edit content there, then rebuild. Do not hand-edit generated pages.
-- Generated: `index.html`, service pages (`legal-counsel`, `litigation`, `debt-collection`, `contracts`, `tenders`, `energy`, `property-management`), `about`, `contact`, `articles`, the three new articles, `privacy-policy`, `terms`, `accessibility`.
-- The nine former old-design pages (`landing-privacy`, `landing-tzavaah`, `landing-yipui-koach` and the six older `article-*`) are also generated: their content lives in `.github/site/legacy/` (`<page>.html` fragment, `.css`, `.js.html`, `.fix.css`, titles in `meta.json`), rendered by `legacy_pages.py`. `<!-- לאימות בנבו -->` comments mark legal text waiting for Alon's check.
-- Still hand-made: `tzavaa.html`, `links.html`, `404.html`.
-- Shared: `site.css`, `site.js` (forms, map), `consent.js` (cookie consent + all tracking).
-- Checks: `python .github/site/check.py` (JSON-LD, one H1, internal links/anchors, forbidden claims).
-- Portrait: replace `img/portrait.jpg`, `img/portrait-520.webp`, `img/portrait-900.webp` (same names). Never generate or alter Alon's face.
+- Design approved by Alon on 29.12.2026: `.github/site/design/` (index.html, debt-collection.html, site.css). Do not restyle it. Additions for things the design does not show live in `.github/site/site-additions.css`; `site.css` is generated from both.
+- Every page is generated: `python .github/site/build.py`, then `python .github/site/check.py`. Do not hand-edit generated pages.
+  - Services and practice-area list: `content.py` (`SERVICES`, `PRACTICE`). Policies (privacy, terms, accessibility) keep Alon's full live text: `content.py`.
+  - Landing pages (privacy, will, enduring power of attorney): `landings.py`. `tzavaa.html` is the will landing again, canonical to `landing-tzavaah.html`.
+  - New articles: `articles-source.md`. Older articles: `legacy/article-*.html` fragments, titles in `legacy/meta.json`.
+  - Website privacy check tool: `legacy/landing-privacy.tool.html` + `legacy/landing-privacy.js.html`.
+  - `<!-- לאימות בנבו -->` marks legal text waiting for Alon's check in Nevo.
+- Shared: `site.js` (menu, accessibility tool, forms, article filter), `consent.js` (cookie consent + all tracking). Fonts are local in `fonts/`.
+- Hero photo: `img/alon.webp` + `img/alon-800.webp`. Author box and share image: `img/alon-elisha-*`, `img/share-image.jpg`. Never generate or alter Alon's face.
 
 ## Tracking
 - GA4 `G-ET42K00LTJ`, Google Ads `AW-17250944282`, Meta Pixel `1944403559584252`. They load only through `consent.js`, after consent. Never add a tracking snippet directly to a page.

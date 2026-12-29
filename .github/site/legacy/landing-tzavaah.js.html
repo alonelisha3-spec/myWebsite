@@ -1,26 +1,5 @@
 <script>
 
-(function(){
-  // Sticky bar: show after hero CTA scrolls out of view
-  var hero=document.querySelector('.hero .cta-wrap');
-  var bar=document.querySelector('.sticky');
-  if(hero&&bar&&window.innerWidth<=768){
-    var io=new IntersectionObserver(function(e){
-      var show=!e[0].isIntersecting;
-      bar.classList.toggle('visible',show);
-      var ck=document.getElementById('elck');
-      if(ck) ck.style.bottom = show ? (bar.offsetHeight+'px') : '0px';
-    },{threshold:0});
-    io.observe(hero);
-  }
-  // WhatsApp FAB: visible from the start
-  var wa=document.querySelector('.wa');
-  if(wa){wa.classList.add('visible');}
-})();
-
-</script>
-<script>
-
 /* Forward ad click ids + utm to the quiz tool so attribution survives the hop. */
 (function(){
   var KEEP=['gclid','fbclid','wbraid','gbraid','msclkid',

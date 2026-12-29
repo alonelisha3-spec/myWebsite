@@ -75,24 +75,26 @@
   if (consent) apply(consent);
 
   /* ---------- UI ---------- */
+  /* Same look as the approved design's cookie box: off-white, gold top line, navy buttons, square corners.
+     Desktop: bottom left, clear of the WhatsApp button. Phone: inside the page, right under the header, so it never covers a button, a form or the call bar. */
   var css = '' +
-    '#elck{position:fixed;left:16px;bottom:16px;z-index:10050;width:min(400px,calc(100vw - 24px));background:#fff;color:#1b2333;border:1px solid #e4dcc0;border-radius:12px;' +
-    'box-shadow:0 12px 36px rgba(7,13,31,.22);font-family:Heebo,Arial,sans-serif;direction:rtl;text-align:right}' +
-    '@media (max-width:960px){#elck{left:0;right:0;width:auto;bottom:0;border-radius:12px 12px 0 0;border-bottom:0}#elck .ck-in{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}#elck p{margin:0 0 8px;font-size:13px}body.ck-open .bar{display:none!important}}' +
-    '#elck .ck-in{padding:14px 16px}' +
-    '#elck p{margin:0 0 10px;font-size:14px;line-height:1.55}' +
-    '#elck a{color:#0b2a55;text-decoration:underline}' +
-    '#elck .ck-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}' +
-    '#elck button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 18px;border-radius:8px;cursor:pointer}' +
-    '#elck .ck-p,#elck .ck-s{background:#070D1F;color:#fff;border:2px solid #070D1F;flex:1}' +
-    '#elck .ck-l{background:none;border:0;color:#0b2a55;text-decoration:underline;padding:6px 4px;font-weight:600}' +
-    '#elck button::after,#elck div::after{content:none!important}' +
-    '#elck button:focus-visible,#elck input:focus-visible{outline:3px solid #c8a96e;outline-offset:2px}' +
-    '#elck fieldset{border:1px solid #d8d2c2;border-radius:8px;margin:0 0 10px;padding:8px 12px}' +
+    '#elck{position:fixed;z-index:10;bottom:24px;left:100px;width:min(520px,calc(100vw - 220px));background:#f0efea;color:#0d1b2e;border-top:3px solid #c8a84b;' +
+    'box-shadow:0 6px 28px rgba(0,0,0,.4);font:400 15px/1.45 Heebo,Arial,sans-serif;direction:rtl;text-align:right}' +
+    '#elck .ck-in{padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}' +
+    '#elck p{flex:1 1 220px;margin:0}' +
+    '#elck a{color:#0d1b2e;text-decoration:underline}' +
+    '#elck .ck-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
+    '#elck button{font:700 15px Heebo,Arial,sans-serif;min-height:44px;padding:8px 18px;background:#0d1b2e;color:#fff;border:0;border-radius:0;cursor:pointer}' +
+    '#elck .ck-l{background:none;color:#0d1b2e;text-decoration:underline;padding:8px 4px;font-weight:500}' +
+    '#elck button:focus-visible,#elck input:focus-visible,#elck a:focus-visible{outline:3px solid #c8a84b;outline-offset:2px}' +
+    '#elck .ck-set{flex:1 1 100%}' +
+    '#elck fieldset{border:1px solid #c9c6ba;margin:0;padding:8px 12px}' +
     '#elck legend{font-weight:700;padding:0 6px;font-size:14px}' +
-    '#elck label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:13px;line-height:1.45}' +
-    '#elck input{width:20px;height:20px;margin-top:1px;flex:none}' +
-    '#elck [hidden]{display:none!important}';
+    '#elck label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:14px;line-height:1.45}' +
+    '#elck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#0d1b2e}' +
+    '#elck [hidden]{display:none!important}' +
+    '@media (min-width:861px) and (max-width:1180px){#elck{width:min(440px,calc(46vw - 110px))}}' +
+    '@media (max-width:860px){#elck{position:relative;z-index:1;left:auto;bottom:auto;width:auto;box-shadow:none;border-bottom:1px solid #c9c6ba}#elck .ck-in{padding:12px 24px}#elck p{flex:1 0 100%}#elck .ck-row{flex:1 0 100%}#elck .ck-p,#elck .ck-s{flex:1}}';
 
   function build() {
     if (document.getElementById('elck')) return document.getElementById('elck');
@@ -101,7 +103,7 @@
     box.id = 'elck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'הגדרות עוגיות'); box.hidden = true;
     box.innerHTML =
       '<div class="ck-in">' +
-      '<p>' + (hasMarketing ? 'עוגיות מדידה ושיווק נטענות רק באישורכם.' : 'עוגיות מדידה נטענות רק באישורכם.') + '</p>' +
+      '<p>האתר משתמש בעוגיות לשיפור חוויית הגלישה. ' + (hasMarketing ? 'עוגיות מדידה ושיווק נטענות רק באישורכם.' : 'עוגיות מדידה נטענות רק באישורכם.') + ' <a href="privacy-policy.html">מדיניות פרטיות</a></p>' +
       '<div class="ck-set" hidden><fieldset><legend>בחירת עוגיות</legend>' +
       '<label><input type="checkbox" checked disabled> <span><b>חיוניות</b>. שמירת הבחירה שלכם ותפקוד האתר. תמיד פעילות.</span></label>' +
       '<label><input type="checkbox" id="elck-a"> <span><b>מדידה</b>. Google Analytics, כדי להבין אילו דפים עוזרים לגולשים.</span></label>' +
@@ -113,7 +115,8 @@
       '<button type="button" class="ck-l" data-a="open">הגדרות</button>' +
       '<button type="button" class="ck-p" data-a="save" hidden>שמירת הבחירה</button>' +
       '</div></div>';
-    document.body.appendChild(box);
+    var hd = document.querySelector('header');
+    if (hd && hd.parentNode === document.body) hd.insertAdjacentElement('afterend', box); else document.body.insertBefore(box, document.body.firstChild);
     box.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       var a = b.getAttribute('data-a');
@@ -128,8 +131,11 @@
     box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && consent) hide(); });
     return box;
   }
-  function show() { var b = build(); b.hidden = false; document.body.classList.add('ck-open'); }
-  function hide() { var b = document.getElementById('elck'); if (b) b.hidden = true; document.body.classList.remove('ck-open'); }
+  function pad(b) { // leave room under the page so the box never hides its end
+    document.body.style.paddingBottom = b && !b.hidden && window.innerWidth > 860 ? (b.offsetHeight + 36) + 'px' : '';
+  }
+  function show() { var b = build(); b.hidden = false; document.body.classList.add('ck-open'); pad(b); }
+  function hide() { var b = document.getElementById('elck'); if (b) b.hidden = true; document.body.classList.remove('ck-open'); pad(null); }
   function openSettings() {
     var b = build(); b.hidden = false; document.body.classList.add('ck-open');
     b.querySelector('.ck-set').hidden = false;
@@ -139,6 +145,7 @@
     document.getElementById('elck-a').checked = !!c.analytics;
     var m = document.getElementById('elck-m'); if (m) m.checked = !!c.marketing;
     document.getElementById('elck-a').focus();
+    pad(b);
   }
   function choose(c) {
     var revoked = consent && ((consent.analytics && !c.analytics) || (consent.marketing && !c.marketing));
@@ -161,9 +168,8 @@
     if (!document.querySelector('[data-cookie-settings]')) {
       var foot = document.querySelector('footer') || document.body;
       if (foot) {
-        var l = document.createElement('a');
-        l.href = '#'; l.setAttribute('data-cookie-settings', ''); l.textContent = 'הגדרות עוגיות';
-        l.style.cssText = 'display:inline-block;margin:8px 0;color:inherit;text-decoration:underline;font-size:.85em';
+        var l = document.createElement('button'); l.type = 'button'; l.setAttribute('data-cookie-settings', ''); l.textContent = 'הגדרות עוגיות';
+        l.style.cssText = 'display:inline-block;margin:8px 0;background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;font-size:.85em;cursor:pointer';
         var wrap = document.createElement('div'); wrap.appendChild(l); foot.appendChild(wrap);
       }
     }
