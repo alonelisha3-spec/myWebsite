@@ -15,12 +15,12 @@ Static Hebrew RTL site for Alon Elisha Law Office, Herzliya. Plain HTML/CSS/JS, 
   - New articles: `articles-source.md`. Older articles: `legacy/article-*.html` fragments, titles in `legacy/meta.json`.
   - Website privacy check tool: `legacy/landing-privacy.tool.html` + `legacy/landing-privacy.js.html`.
   - `<!-- לאימות בנבו -->` marks legal text waiting for Alon's check in Nevo.
-- Shared: `site.js` (menu, accessibility tool, forms, article filter), `consent.js` (cookie consent + all tracking). Fonts are local in `fonts/`.
+- Shared: `site.js` (menu, accessibility tool, forms, article filter). Fonts are local in `fonts/`.
 - Hero photo: `img/alon.webp` + `img/alon-800.webp`. Author box and share image: `img/alon-elisha-*`, `img/share-image.jpg`. Never generate or alter Alon's face.
 
 ## Tracking
-- GA4 `G-ET42K00LTJ`, Google Ads `AW-17250944282`, Meta Pixel `1944403559584252`. They load only through `consent.js`, after consent. Never add a tracking snippet directly to a page.
-- Events: `phone_click`, `whatsapp_click`, `tool_start`, `form_submit`.
+- Since 29.12.2026 (Alon's choice) the site loads no analytics, ads or pixels and sets no cookies, so it has no cookie banner. The privacy policy says so.
+- Do not add GA, Google Ads, Meta or any third-party script without Alon's decision; if tracking comes back, the cookie banner must come back with it (see git history: consent.js).
 - Forms: Formspree `https://formspree.io/f/mgopabze`.
 
 ## Content rules (Israeli Bar advertising rules; hard limits)

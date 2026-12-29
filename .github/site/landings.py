@@ -3,7 +3,7 @@
 Text is Alon's existing copy; legal lines waiting for his Nevo check keep the <!-- לאימות בנבו --> mark."""
 
 WILL_TOOL = 'https://hebrew-will-guide.vercel.app/'
-FB_CTA = ' onclick="window.fbq&amp;&amp;fbq(\'trackCustom\',\'CTAClick\')"'
+FB_CTA = ''
 
 # The digital will tool's legal notice, in full (from the live home page).
 WILL_DISCLAIMER = ('<div class="disc"><b>הבהרה משפטית.</b> הכלי מייצר טיוטת מסמך ראשונית בלבד לצורכי עבודה מקדימה, ואינו מהווה ייעוץ משפטי. '
