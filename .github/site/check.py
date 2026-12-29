@@ -26,9 +26,8 @@ for p in sorted(pages):
     if not re.search(r'<title>[^<]{10,}</title>', s): probs.append('title')
     for f in re.findall(r'<form[\s\S]*?</form>', s):
         if 'name="consent"' not in f or not re.search(r'name="consent"[^>]*required', f): probs.append('form without required consent')
-    for t in ('consent.js', 'googletagmanager.com/gtag', 'connect.facebook.net', "fbq('init", "fbq('track", 'data-cookie-settings'):
-        if t in s: probs.append('tracking left: ' + t)
-    for need in ('privacy-policy.html', 'terms.html', 'accessibility.html', 'class="a11y-btn"', 'class="bar"', 'class="fw"'):
+    if 'data-cookie-settings' not in s: probs.append('no cookie settings link')
+    for need in ('privacy-policy.html', 'terms.html', 'accessibility.html', 'class="a11y-btn"', 'consent.js', 'class="bar"', 'class="fw"'):
         if need not in s: probs.append('missing ' + need)
     if not re.search(r'href="tel:', s): probs.append('no tel link')
     if probs: bad += 1; print(p, '->', sorted(set(probs)))
