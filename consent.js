@@ -94,7 +94,7 @@
     '#elck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#0d1b2e}' +
     '#elck [hidden]{display:none!important}' +
     '@media (min-width:861px) and (max-width:1180px){#elck{width:min(440px,calc(46vw - 110px))}}' +
-    '@media (max-width:860px){#elck{position:relative;z-index:1;left:auto;bottom:auto;width:auto;box-shadow:none;border-bottom:1px solid #c9c6ba}#elck .ck-in{padding:12px 24px}#elck p{flex:1 0 100%}#elck .ck-row{flex:1 0 100%}#elck .ck-p,#elck .ck-s{flex:1}}';
+    '@media (max-width:860px){#elck{position:relative;z-index:1;left:auto;bottom:auto;width:auto;box-shadow:none;border-top-width:2px;border-bottom:1px solid #c9c6ba;font-size:13px;line-height:1.35}#elck .ck-in{padding:8px 16px;gap:8px;flex-wrap:nowrap}#elck p{flex:1 1 auto}#elck .ck-long{display:none}#elck .ck-row{flex:none;gap:6px;flex-wrap:nowrap}#elck button{font-size:13px;min-height:40px;padding:6px 12px}#elck .ck-l{padding:6px 2px}#elck.ck-open-set .ck-in{flex-wrap:wrap}#elck.ck-open-set p,#elck.ck-open-set .ck-row{flex:1 0 100%}}';
 
   function build() {
     if (document.getElementById('elck')) return document.getElementById('elck');
@@ -103,7 +103,7 @@
     box.id = 'elck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'הגדרות עוגיות'); box.hidden = true;
     box.innerHTML =
       '<div class="ck-in">' +
-      '<p>האתר משתמש בעוגיות לשיפור חוויית הגלישה. ' + (hasMarketing ? 'עוגיות מדידה ושיווק נטענות רק באישורכם.' : 'עוגיות מדידה נטענות רק באישורכם.') + ' <a href="privacy-policy.html">מדיניות פרטיות</a></p>' +
+      '<p><span class="ck-long">האתר משתמש בעוגיות לשיפור חוויית הגלישה. </span>' + (hasMarketing ? 'עוגיות מדידה ושיווק נטענות רק באישורכם.' : 'עוגיות מדידה נטענות רק באישורכם.') + ' <a href="privacy-policy.html">מדיניות<span class="ck-long"> פרטיות</span></a></p>' +
       '<div class="ck-set" hidden><fieldset><legend>בחירת עוגיות</legend>' +
       '<label><input type="checkbox" checked disabled> <span><b>חיוניות</b>. שמירת הבחירה שלכם ותפקוד האתר. תמיד פעילות.</span></label>' +
       '<label><input type="checkbox" id="elck-a"> <span><b>מדידה</b>. Google Analytics, כדי להבין אילו דפים עוזרים לגולשים.</span></label>' +
@@ -135,10 +135,10 @@
     document.body.style.paddingBottom = b && !b.hidden && window.innerWidth > 860 ? (b.offsetHeight + 36) + 'px' : '';
   }
   function show() { var b = build(); b.hidden = false; document.body.classList.add('ck-open'); pad(b); }
-  function hide() { var b = document.getElementById('elck'); if (b) b.hidden = true; document.body.classList.remove('ck-open'); pad(null); }
+  function hide() { var b = document.getElementById('elck'); if (b) { b.hidden = true; b.classList.remove('ck-open-set'); } document.body.classList.remove('ck-open'); pad(null); }
   function openSettings() {
     var b = build(); b.hidden = false; document.body.classList.add('ck-open');
-    b.querySelector('.ck-set').hidden = false;
+    b.querySelector('.ck-set').hidden = false; b.classList.add('ck-open-set');
     b.querySelector('[data-a="open"]').hidden = true;
     b.querySelector('[data-a="save"]').hidden = false;
     var c = consent || {};
