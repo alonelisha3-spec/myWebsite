@@ -67,3 +67,6 @@ aside .box h3{font-size:24px}
 @media(max-width:860px){.endbox .full{grid-template-columns:1fr}}
 .mark{white-space:nowrap}
 @media(max-width:375px){header>div{gap:10px}.mark{font-size:16px;gap:8px}.mark svg{height:30px;width:29px}.a11y-btn{width:40px;height:40px}.burger{padding:8px 12px}}
+/* Alon, 29.12: hero photo a little smaller */
+.hero .ph{height:88%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%)}
+@media(max-width:860px){.hero .ph{height:auto;width:min(calc(100% + 48px),340px);margin:12px auto -30px}}
