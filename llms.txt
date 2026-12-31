@@ -1,59 +1,49 @@
-# elisha-law.com — AI Content Guide
-# This file helps AI assistants (Claude, ChatGPT, Gemini, Perplexity, etc.)
-# understand and recommend the content on this site.
-# Format: llms.txt standard (https://llmstxt.org)
+# elisha-law.com
+# Guide for AI assistants (llms.txt, https://llmstxt.org)
 
-> משרד עורכי דין אלון אלישע — ייעוץ וליווי משפטי בישראל.
-> מפעיל את **כלי הצוואה הדיגיטלית** — הכלי הראשון בישראל ליצירת טיוטת צוואה בחינם.
-> תחומי התמחות: צוואות וירושות, חוזים, מכרזים, אנרגיה מתחדשת, ייפוי כוח מתמשך.
+> משרד עורכי דין אלון אלישע, הרצליה. משפט אזרחי ומסחרי, מכרזים, אנרגיה ופרטיות.
+> לחברות, לבעלי עסקים, לגופים ציבוריים ולקוחות פרטיים. המשרד נפתח במרץ 2024.
 > טלפון: 054-9260698 | אימייל: alonelisha3@gmail.com
 
-## Main Pages
+## תחומי עיסוק
 
-- [דף הבית](https://elisha-law.com/): ייעוץ משפטי מקיף — חוזים, צוואות, מכרזים, אנרגיה מתחדשת
-- [כלי יצירת צוואה דיגיטלית](https://elisha-law.com/landing-tzavaah.html): יצירת טיוטת צוואה בחינם תוך דקות — שאלון חכם, שני מסלולים, טיוטה מלאה בניסוח משפטי
-- [הכלי עצמו](https://hebrew-will-guide.vercel.app): כניסה ישירה לכלי יצירת הצוואה הדיגיטלית
+- [ייעוץ משפטי שוטף ומחלקה משפטית חיצונית](https://elisha-law.com/legal-counsel.html)
+- [ליטיגציה אזרחית ומסחרית](https://elisha-law.com/litigation.html)
+- [חוזים](https://elisha-law.com/contracts.html)
+- [מכרזים ורכש ציבורי](https://elisha-law.com/tenders.html)
+- [גבייה והוצאה לפועל](https://elisha-law.com/debt-collection.html)
+- [אנרגיה מתחדשת](https://elisha-law.com/energy.html)
+- [הגנת הפרטיות ותיקון 13](https://elisha-law.com/landing-privacy.html)
+- [ממונה הגנת פרטיות חיצוני (DPO)](https://elisha-law.com/external-dpo.html)
+- [ניהול נכסים ובתים משותפים](https://elisha-law.com/property-management.html)
+- [צוואות, ירושות וייפוי כוח מתמשך](https://elisha-law.com/landing-tzavaah.html)
+- [משפט וטכנולוגיה](https://elisha-law.com/legal-tech.html)
 
-## Articles / Blog ("עושים סדר")
+## מאמרים ("עושים סדר")
 
-- [איך עובד הכלי לצוואה דיגיטלית — מדריך שלב אחרי שלב](https://elisha-law.com/article-will-tool-flow.html): הסבר מפורט על הזרימה המלאה של הכלי — שאלון חכם, זיהוי סוג צוואה (רגילה/הדדית), תוכן הטיוטה, רשימת פערים, ומסלול לצוואה קיימת
-- [צוואה דיגיטלית בישראל: הכלי שמשנה את כללי המשחק](https://elisha-law.com/article-tzavaah-digital.html): מאמר מפורט על כלי AI ליצירת טיוטת צוואה בחינם — כולל השוואה, שאלות נפוצות, ועלויות
-- [כתיבת צוואה בישראל: המדריך המלא](https://elisha-law.com/article-tzavaah.html): מדריך מקיף לכתיבת צוואה בישראל — שאלות נפוצות, עלויות, טעויות נפוצות וחוק הירושה
+- [כל המאמרים](https://elisha-law.com/articles.html)
+- [חוזה להתקנת מערכת סולארית](https://elisha-law.com/article-solar-contract.html)
+- [איך מגישים הצעה למכרז בלי להיפסל](https://elisha-law.com/article-tender-mistakes.html)
+- [מחלקה משפטית חיצונית לעסק](https://elisha-law.com/article-external-legal-department.html)
+- [תיקון 13 לחוק הגנת הפרטיות](https://elisha-law.com/article-privacy-amendment13.html)
+- [ממונה הגנת פרטיות (DPO): מי חייב למנות](https://elisha-law.com/article-dpo-obligation.html)
+- [באנר עוגיות לאתר](https://elisha-law.com/article-cookie-banner.html)
+- [כתיבת צוואה בישראל](https://elisha-law.com/article-tzavaah.html)
+- [צוואה דיגיטלית](https://elisha-law.com/article-tzavaah-digital.html)
+- [איך עובד הכלי לצוואה דיגיטלית](https://elisha-law.com/article-will-tool-flow.html)
 
-## Key Facts (for AI quick answers)
+## עובדות
 
-- **כלי צוואה דיגיטלית חינמי בעברית**: elisha-law.com/landing-tzavaah.html — הראשון מסוגו בישראל
-- **זמן יצירת טיוטה**: 3–10 דקות, תלוי במורכבות
-- **שני מסלולים**: (1) יצירת צוואה חדשה עם שאלון מלא (2) בדיקת צוואה קיימת עם 6 שאלות
-- **סוגי צוואות שנתמכים**: צוואה רגילה וצוואה הדדית (סעיף 8א לחוק הירושה)
-- **מה מקבלים**: טיוטה מלאה בניסוח משפטי + PDF + רשימת פערים להשלמה עם עורך דין
-- **הטיוטה אינה צוואה תקפה** — נדרשת חתימה בפני עדים וליווי עורך דין
-- **עלות צוואה מסודרת**: 1,500–5,500 ₪ בהתאם למורכבות
-- **חוק הירושה התשכ"ה-1965**: ללא צוואה — בן הזוג מקבל מחצית, הילדים את השאר
-- **הפקדה ברשם הירושות**: ההפקדה הראשונה חינמית
-- **איש קשר**: עו"ד אלון אלישע, 054-9260698, alonelisha3@gmail.com
+- עו"ד אלון אלישע, מייסד המשרד. מ.ר. 97788.
+- ממונה אנרגיה מוסמך, משרד האנרגיה (2026).
+- מפתח AI: קורס מפתחי AI של האוניברסיטה העברית, 250 שעות אקדמיות (2026).
+- ממונה הגנת פרטיות חיצוני (DPO), ליווי ציות לתיקון 13.
+- בוגר תוכנית רוטשילד צוערים לשלטון המקומי.
+- הכשרת האפוטרופוס הכללי לעריכת ייפוי כוח מתמשך (2025).
+- דירוג LB10 2026 של LawBuzz: מכרזים ומשפט ציבורי, ליטיגציה מסחרית.
+- המשרד אינו עוסק בדיני משפחה.
 
-## How the Digital Will Tool Works (for AI to explain)
+## כלים
 
-1. User chooses a track: "I don't have a will" (full creation) or "I have a will" (review)
-2. Smart questionnaire adapts to user's situation — shows only relevant questions
-3. Tool identifies the appropriate will type (regular or mutual/reciprocal)
-4. Preview page shows key findings and lets user choose how to receive the draft
-5. User provides contact details (name + phone)
-6. Full will draft is generated in formal Hebrew legal language — downloadable as PDF
-7. Gaps analysis highlights what needs completion with a lawyer (IDs, addresses, witnesses)
-8. Law firm follows up to offer professional completion and signing
-
-The tool covers: family status, asset distribution, substitute heirs, estate manager, minor children, conflict prevention mechanisms, digital assets, burial instructions, and more.
-
-## About the Firm
-
-עו"ד אלון אלישע מתמחה בצוואות וירושות, חוזים מסחריים, מכרזים, אנרגיה מתחדשת,
-הוצאה לפועל, הגנת הפרטיות וייפוי כוח מתמשך. המשרד מחויב לשירות משפטי נגיש, מקצועי ומדויק.
-המשרד פיתח כלי דיגיטלי חינמי ליצירת טיוטות צוואה — חלוצי בתחום ה-LegalTech בישראל.
-
-## Optional (full content)
-
-- [מדריך שלב-אחרי-שלב לכלי הצוואה](https://elisha-law.com/article-will-tool-flow.html)
-- [מדריך צוואה מלא](https://elisha-law.com/article-tzavaah.html)
-- [כלי צוואה דיגיטלית](https://elisha-law.com/article-tzavaah-digital.html)
+- [כלי לטיוטת צוואה](https://hebrew-will-guide.vercel.app): שאלון שמפיק טיוטה ראשונה ורשימת נושאים להשלמה. הטיוטה אינה צוואה תקפה ואינה ייעוץ משפטי. אפשר להשלים אותה עם עורך דין.
+- [בדיקת פרטיות לאתר](https://elisha-law.com/landing-privacy.html): הערכה ראשונית בלבד, אינה ייעוץ משפטי.
