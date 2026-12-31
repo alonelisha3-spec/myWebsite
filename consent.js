@@ -103,7 +103,7 @@
     box.id = 'elck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'הגדרות עוגיות'); box.hidden = true;
     box.innerHTML =
       '<div class="ck-in">' +
-      '<p><span class="ck-long">האתר משתמש בעוגיות לשיפור חוויית הגלישה. </span>' + (hasMarketing ? 'עוגיות מדידה ושיווק נטענות רק באישורכם.' : 'עוגיות מדידה נטענות רק באישורכם.') + ' <a href="privacy-policy.html">מדיניות<span class="ck-long"> פרטיות</span></a></p>' +
+      '<p>עוגיות חיוניות מפעילות את האתר. עוגיות מדידה ושיווק נטענות רק באישורכם. <a href="privacy-policy.html">מדיניות פרטיות</a></p>' +
       '<div class="ck-set" hidden><fieldset><legend>בחירת עוגיות</legend>' +
       '<label><input type="checkbox" checked disabled> <span><b>חיוניות</b>. שמירת הבחירה שלכם ותפקוד האתר. תמיד פעילות.</span></label>' +
       '<label><input type="checkbox" id="elck-a"> <span><b>מדידה</b>. Google Analytics, כדי להבין אילו דפים עוזרים לגולשים.</span></label>' +
