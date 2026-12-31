@@ -398,7 +398,7 @@ function SHOW(score,findings,needDPO,dW,tier,url,type,scale,hasSens,sensCount,ve
     pkg+='<label style="display:flex;align-items:flex-start;gap:10px;font-size:.78em;color:rgba(255,255,255,.4);line-height:1.5;cursor:pointer;-webkit-tap-highlight-color:transparent"><input type="checkbox" id="ck2" style="margin-top:4px;flex-shrink:0;min-width:22px;min-height:22px;width:22px;height:22px"><span style="flex:1;min-width:0">אני מסכים/ה לקבל עדכונים מקצועיים. (רשות)</span></label>';
     pkg+='</div>';
     pkg+='<a class="bbuy" id="buyB" href="https://wa.me/972549260698" target="_blank" onclick="BUY(event)" style="display:block;width:100%;padding:14px;background:var(--gold);color:var(--nd);border:none;font-family:Heebo;font-size:.95em;font-weight:700;cursor:pointer;text-decoration:none;text-align:center">שלחו פרטים</a>';
-    pkg+='<div style="font-size:.68em;color:rgba(255,255,255,.25);margin-top:8px;text-align:center">תשובה תוך 24 שעות</div>';
+    pkg+='<div style="font-size:.68em;color:rgba(255,255,255,.25);margin-top:8px;text-align:center">אחזור אליכם בהקדם</div>';
     pkg+='</div>';
 
     pa.innerHTML=pkg;
@@ -443,9 +443,10 @@ function BUY(e){
             findings:r.crits+' נדרש טיפול, '+r.warns+' לתשומת לב',
             dpo:r.needDPO?'חובה: '+r.dpoWhy:'לא נדרש',
             marketing:document.getElementById('ck2').checked?'הסכים לעדכונים':'לא',
-            source:'privacy-shield'
+            source:'privacy-shield',
+            page:location.pathname
         })
-    }).catch(function(){});
+    }).then(function(r){ if(r.ok&&window.elTrack) elTrack('form_sent',{page:location.pathname}); }).catch(function(){});
 }
 
 function RST(){for(var i=1;i<=4;i++)document.getElementById('q'+i).className='qc';document.getElementById('res').className='rc';document.querySelectorAll('.ci.on').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('.tb').forEach(function(e){e.className='tb'});D={cc:null};GQ(1)}

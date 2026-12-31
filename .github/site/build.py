@@ -44,6 +44,7 @@ A11Y_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" 
 WA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0d1b2e" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.300-.200-3.100.800.800-3-.200-.300A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.600.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300a.500.500 0 0 0 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 2.900 2.900 0 0 0-.900 2.200 5.100 5.100 0 0 0 1.100 2.700 11.600 11.600 0 0 0 4.400 3.900c1.700.700 2.300.800 3.100.600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.600-.900Z"/></svg>')
 
 SVC_BY_URL = {s['url']: s for s in SERVICES}
+SUB_PAGES = {'external-dpo.html'}
 PRACTICE_NAME = dict(PRACTICE)
 
 
@@ -157,12 +158,17 @@ def top(crumbs, h1, ld='', buttons='', after='', of=''):
             f'{f"<p class=ld>{ld}</p>" if ld else ""}{f"<div class=row>{buttons}</div>" if buttons else ""}{after}</div>')
 
 
+def top_form(subject, wa_text=None):
+    return ('<div class="tf">' + lead_form(subject, full=False, btn='חזרו אליי') +
+            f'<p class="or">אפשר גם <a href="tel:{PHONE_T}">להתקשר</a> או <a href="{wa(wa_text)}">לכתוב בוואטסאפ</a>.</p></div>')
+
+
 def call_buttons(wa_text=None, call='להתקשר לאלון', wa_label='לכתוב בוואטסאפ'):
     return f'<a class="btn" href="tel:{PHONE_T}">{call}</a><a class="btn o" href="{wa(wa_text)}">{wa_label}</a>'
 
 
 def side(current=None, box_h='שאלה על המקרה שלכם?', box_p='ספרו לי בקצרה מה קרה.', box_btn=None, wa_text=None):
-    items = ''.join(f'<li><a href="{u}"{" aria-current=page" if u == current else ""}>{n}</a></li>' for u, n in PRACTICE)
+    items = ''.join(f'<li{" class=sub" if u in SUB_PAGES else ""}><a href="{u}"{" aria-current=page" if u == current else ""}>{n}</a></li>' for u, n in PRACTICE)
     first = box_btn or f'<a class="btn" href="tel:{PHONE_T}">להתקשר</a>'
     return (f'<aside><div class="box"><h3>{box_h}</h3><p>{box_p}</p>{fill(first)}<a class="btn o" href="{wa(wa_text)}">וואטסאפ</a></div>'
             f'<h3 class="sr">כל תחומי העיסוק</h3><ul>{items}</ul></aside>')
@@ -216,6 +222,25 @@ def author_box():
             '<p>עורך דין אזרחי מסחרי בהרצליה. ממונה אנרגיה מוסמך (משרד האנרגיה, 2026) ומפתח AI (האוניברסיטה העברית, 2026). '
             'מלווה עסקים, גופים ציבוריים ולקוחות פרטיים.</p>'
             f'<a href="about.html">עוד עליי</a> · <a href="{LINKEDIN}" target="_blank" rel="noopener">לינקדאין</a></div></div>')
+
+
+CBX = {
+    'article-dpo-obligation.html': ('צריכים לדעת אם אתם חייבים למנות ממונה? אפשר לבדוק את זה איתי.', 'external-dpo.html', 'ממונה הגנת פרטיות חיצוני'),
+    'article-privacy-amendment13.html': ('רוצים לדעת מה חסר אצלכם? אפשר להתחיל בבדיקה קצרה של האתר.', 'landing-privacy.html', 'בדיקת פרטיות'),
+    'article-cookie-banner.html': ('רוצים שאבדוק את האתר שלכם?', 'landing-privacy.html', 'בדיקת פרטיות'),
+    'article-solar-contract.html': ('קיבלתם חוזה מקבלן סולארי? שלחו אותו לבדיקה לפני החתימה.', 'energy.html', 'אנרגיה מתחדשת'),
+    'article-tender-mistakes.html': ('מתלבטים אם לגשת למכרז? כדאי לבדוק את התנאים לפני שמשקיעים בהצעה.', 'tenders.html', 'מכרזים'),
+    'article-external-legal-department.html': ('העסק צריך עורך דין קבוע? נבדוק יחד איזה היקף מתאים.', 'legal-counsel.html', 'ייעוץ משפטי שוטף'),
+    'article-tzavaah.html': ('רוצים לערוך צוואה? אפשר להתחיל בכלי או לדבר איתי.', 'landing-tzavaah.html', 'צוואות'),
+    'article-tzavaah-digital.html': ('רוצים לערוך צוואה? אפשר להתחיל בכלי או לדבר איתי.', 'landing-tzavaah.html', 'צוואות'),
+    'article-will-tool-flow.html': ('רוצים לערוך צוואה? אפשר להתחיל בכלי או לדבר איתי.', 'landing-tzavaah.html', 'צוואות'),
+}
+
+
+def cbx(url, h1):
+    t, u, label = CBX[url]
+    return (f'<div class="cbx"><p>{t}</p><a href="{u}">{label}</a>'
+            f'<a href="{wa(f"שלום אלון, קראתי את \"{strip(h1)}\" ויש לי שאלה")}">לכתוב בוואטסאפ</a></div>')
 
 
 def endbox(h1, heading, text):
@@ -299,7 +324,7 @@ def build_article(a):
     body_html, toc = md_to_html(rest)
     toc_html = '<div class="toc" role="navigation" aria-label="תוכן העניינים"><b>במאמר</b><ol>' + ''.join(
         f'<li><a href="#s{i + 1}">{esc(t)}</a></li>' for i, t in enumerate(toc)) + '</ol></div>'
-    body = f'<p class="lead-p">{md_inline(answer)}</p>{toc_html}{body_html}'
+    body = f'<p class="lead-p">{md_inline(answer)}</p>{cbx(a["url"], a["h1"])}{toc_html}{body_html}'
     article_page(a['url'], a['title'], a['description'], a['h1'], a['published'], a['modified'], body,
                  a['service_url'], NEW_RELATED[a['url']], faq=faq, cta=cta, disclaimer=esc(disclaimer) if disclaimer else None)
 
@@ -307,12 +332,13 @@ def build_article(a):
 def build_legacy_article(m):
     frag = open(os.path.join(LEG, m['url'].replace('.html', '') + '.html'), encoding='utf-8').read()
     frag = re.sub(r'<!--.*?-->', '', frag, flags=re.S)
+    frag = re.sub(r'(<p class="answer">.*?</p>)', lambda x: x.group(1) + cbx(m['url'], m['h1']), frag, count=1, flags=re.S)
     frag = re.sub(r'<table', '<div class="tbl"><table', frag).replace('</table>', '</table></div>')
     frag = re.sub(r'<ul(?![^>]*class=)', '<ul class="dot"', frag)
     faq = [(re.sub('<[^>]+>', '', q).strip(), re.sub(r'\s+', ' ', a).strip())
            for q, a in re.findall(r'<details>\s*<summary>(.*?)</summary>(.*?)</details>', frag, flags=re.S)]
     article_page(m['url'], m['title'], m['description'], m['h1'], m['published'], m['modified'], frag,
-                 m['service_url'], m['related'], faq_schema=faq)
+                 m['service_url'], m['related'], faq_schema=faq, cta=tuple(m['cta']) if m.get('cta') else None)
     return faq
 
 
@@ -335,7 +361,7 @@ def build_service(s):
                '<p class="note">המידע בדף כללי ואינו מהווה ייעוץ משפטי.</p>')
     wt = f'שלום אלון, אני פונה בנושא {s["name"]}'
     page = (head(s['title'], s['desc'], s['url'], graph) + header('practice') + '<main id="main">' +
-            top(crumbs, s['h1'], s['lead'], call_buttons(wt)) +
+            top(crumbs, s['h1'], s['lead'], after=top_form(s['name'], wt)) +
             f'<section class="lt pg"><article>{article}</article>' + side(s['url'], s['box_h'], s['box_p'], wa_text=wt) +
             '</section></main>' + footer())
     write(s['url'], page)
@@ -361,7 +387,7 @@ def build_landing(L, url=None, canonical=None, robots=None):
     js = open(os.path.join(LEG, L['js']), encoding='utf-8').read() if L.get('js') else ''
     bh, bp = L['box']
     page = (head(m['title'], m['description'], canonical or url, graph, robots=robots) + header(L['nav']) + '<main id="main">' +
-            top(crumbs, L['h1'], L['ld'], fill(L['buttons']), L['after_buttons'], L.get('of', '')) +
+            top(crumbs, L['h1'], L['ld'], fill(L['buttons']), (top_form(L['form_subject']) if L.get('form_subject') else '') + L['after_buttons'], L.get('of', '')) +
             f'<section class="lt pg"><article>{body}</article>' + side(L['url'], bh, bp, L.get('box_btn')) + '</section></main>' +
             tool + footer(L['track'], js))
     write(url, page)
@@ -393,7 +419,7 @@ def build_about():
     creds = ''.join(f'<div><dt>{b}</dt><dd>{s}</dd></div>' for b, s in ABOUT['creds'])
     photo = ('<img src="img/alon-elisha-800.jpg" srcset="img/alon-elisha-480.jpg 480w, img/alon-elisha-800.jpg 800w" sizes="(max-width:860px) 100vw, 400px" '
              'width="800" height="800" alt="עו״ד אלון אלישע" style="margin-bottom:32px">')
-    items = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n in PRACTICE)
+    items = ''.join(f'<li{" class=sub" if u in SUB_PAGES else ""}><a href="{u}">{n}</a></li>' for u, n in PRACTICE)
     page = (head(ABOUT['title'], ABOUT['desc'], 'about.html', graph) + header('beyond') + '<main id="main">' +
             top(crumbs, ABOUT['h1'], ABOUT['sub'], call_buttons()) +
             f'<section class="lt pg"><article>{story}<h2>תעודות והכשרות</h2><dl>{creds}</dl>'
@@ -470,6 +496,8 @@ def build_home():
     # pro bono: no text yet, left out until Alon sends it. The will-tool article keeps the grid full.
     rep('<a href="article-pro-bono.html"><small>קהילה</small><h3>ייצוג בהתנדבות במסגרת תוכנית שכר מצווה</h3></a>',
         '<a href="article-will-tool-flow.html"><small>צוואות</small><h3>צוואה בדיגיטל: איך הכלי עובד, שלב אחרי שלב</h3></a>')
+    rep('<h3>חובת מינוי ממונה הגנת פרטיות: מי חייב ומי פטור</h3>', '<h3>ממונה הגנת פרטיות (DPO): מי חייב למנות, ומי יכול לשמש</h3>')
+    rep('<dt>ממונה הגנת פרטיות חיצוני</dt>', '<dt><a href="external-dpo.html" class="dtl">ממונה הגנת פרטיות חיצוני</a></dt>')
     rep('<h2>עושים סדר</h2>', '<h2>עושים סדר</h2><p class="sub" style="color:var(--soft);font-size:20px;margin-top:16px">מאמרים קצרים ומעשיים. <a href="articles.html" style="color:var(--g);text-decoration:underline;text-underline-offset:4px">לכל המאמרים</a></p>')
     # contact form -> Formspree
     ct_form = re.search(r'(<section class="lt ct" id="contact">[\s\S]*?)(<form>[\s\S]*?</form>)', main).group(2)
@@ -484,9 +512,35 @@ def build_home():
     write('index.html', page)
 
 
+def build_external_dpo():
+    src = open(os.path.join(HERE, 'design', 'external-dpo.html'), encoding='utf-8').read()
+    main = re.search(r'<main>([\s\S]*?)</main>', src).group(1)
+    tf = re.search(r'<div class="tf">[\s\S]*?</div>', main).group(0)
+    main = main.replace(tf, '<div class="tf">' + lead_form('ממונה הגנת פרטיות חיצוני', full=False, btn='חזרו אליי') +
+                        f'<p class="or">אפשר גם <a href="tel:{PHONE_T}">להתקשר</a> או <a href="{wa("שלום אלון, אני פונה בנושא ממונה הגנת פרטיות חיצוני")}">לכתוב בוואטסאפ</a>.</p></div>')
+    aside = re.search(r'<aside>[\s\S]*?</aside>', main).group(0)
+    main = main.replace(aside, side('external-dpo.html', 'לא בטוחים שאתם חייבים?', 'ספרו לי מה הארגון עושה ואיזה מידע יש לו.',
+                                    wa_text='שלום אלון, אני פונה בנושא ממונה הגנת פרטיות חיצוני'))
+    main = main.replace('<a href="https://www.gov.il/BlobFolder/legalinfo/amendment-13-26-07-26/he/media_06-07-26.pdf">',
+                        '<a href="https://www.gov.il/BlobFolder/legalinfo/amendment-13-26-07-26/he/media_06-07-26.pdf" target="_blank" rel="noopener">')
+    faq = json.load(open(os.path.join(HERE, 'design', 'external-dpo.faq.json'), encoding='utf-8'))
+    crumbs = [('index.html', 'דף הבית'), ('landing-privacy.html', 'הגנת הפרטיות')]
+    graph = [OFFICE, PERSON, breadcrumbs_ld(crumbs + [('external-dpo.html', 'ממונה הגנת פרטיות חיצוני (DPO)')]),
+             {k: v for k, v in faq.items() if k != '@context'},
+             {"@type": "Service", "name": "ממונה הגנת פרטיות חיצוני (DPO)", "serviceType": "ממונה הגנת פרטיות במיקור חוץ",
+              "provider": {"@id": SITE + "/#office"}, "areaServed": "IL",
+              "description": "ממונה הגנת פרטיות במיקור חוץ לעסקים, לגופים ציבוריים ולספקים שלהם."},
+             {"@type": "WebPage", "url": SITE + "/external-dpo.html", "dateModified": "2026-12-31", "author": {"@id": SITE + "/#alon"}}]
+    page = (head('ממונה הגנת פרטיות חיצוני (DPO) במיקור חוץ | עו״ד אלון אלישע',
+                 'ממונה הגנת פרטיות במיקור חוץ לעסקים, לגופים ציבוריים ולספקים שלהם. מי חייב למנות לפי תיקון 13, מה הממונה עושה בפועל ואיך מתחילים.',
+                 'external-dpo.html', graph) + header('practice') + '<main id="main">' + main + '</main>' + footer())
+    write('external-dpo.html', page)
+
+
 def build_css():
     css = open(os.path.join(HERE, 'design', 'site.css'), encoding='utf-8').read().rstrip() + '\n' + \
-        open(os.path.join(HERE, 'site-additions.css'), encoding='utf-8').read()
+        open(os.path.join(HERE, 'site-additions.css'), encoding='utf-8').read() + \
+        open(os.path.join(HERE, 'design', 'round2.css'), encoding='utf-8').read()
     css = css.replace('@font-face{font-family:Heebo;', '@font-face{font-display:swap;font-family:Heebo;').replace(
         '@font-face{font-family:Montserrat;', '@font-face{font-display:swap;font-family:Montserrat;')
     write('site.css', css)
@@ -503,4 +557,5 @@ if __name__ == '__main__':
     build_landing(LANDINGS[1] | {'track': 'data-ga'}, url='tzavaa.html', canonical='landing-tzavaah.html')
     build_articles_index(); build_about(); build_contact()
     for p in POLICIES: build_policy(p)
+    build_external_dpo()
     build_404(); build_links(); build_home()

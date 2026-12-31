@@ -385,5 +385,5 @@ for _s in SERVICES:
 # Order and names of the ten practice areas, as in the approved design.
 PRACTICE = [('legal-counsel.html', 'ייעוץ משפטי שוטף'), ('litigation.html', 'ליטיגציה אזרחית ומסחרית'), ('contracts.html', 'חוזים'),
             ('tenders.html', 'מכרזים ורכש ציבורי'), ('debt-collection.html', 'גבייה והוצאה לפועל'), ('energy.html', 'אנרגיה מתחדשת'),
-            ('landing-privacy.html', 'הגנת הפרטיות ותיקון 13'), ('property-management.html', 'ניהול נכסים ובתים משותפים'),
+            ('landing-privacy.html', 'הגנת הפרטיות ותיקון 13'), ('external-dpo.html', 'ממונה הגנת פרטיות חיצוני'), ('property-management.html', 'ניהול נכסים ובתים משותפים'),
             ('landing-tzavaah.html', 'צוואות, ירושות וייפוי כוח מתמשך'), ('legal-tech.html', 'משפט וטכנולוגיה')]

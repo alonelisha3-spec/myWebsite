@@ -82,7 +82,7 @@
           if (!r.ok) throw 0;
           f.reset(); if (page) page.value = location.pathname;
           msg.textContent = 'תודה, הפרטים התקבלו. אחזור אליכם בהקדם.';
-          if (window.elTrack) elTrack('form_submit', { form: f.getAttribute('data-form') || '', page: location.pathname });
+          if (window.elTrack) elTrack('form_sent', { page: location.pathname }); // nothing personal; sent only after consent
         })
         .catch(function () { msg.innerHTML = FAIL; })
         .then(function () { b.disabled = false; });

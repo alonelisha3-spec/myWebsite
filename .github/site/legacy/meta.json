@@ -13,14 +13,14 @@
    "article-cookie-banner.html"
   ],
   "published": "2026-06-06",
-  "modified": "2026-12-28"
+  "modified": "2026-12-31"
  },
  "article-dpo-obligation": {
   "kind": "article",
   "url": "article-dpo-obligation.html",
   "title": "חובת מינוי ממונה הגנת פרטיות (DPO): מי חייב ואיך ממנים | עו״ד אלון אלישע",
   "description": "מי חייב למנות ממונה הגנת פרטיות לפי סעיף 17ב1, מה הדרישות מהממונה, ואפשרות של ממונה חיצוני.",
-  "h1": "חובת מינוי ממונה הגנת פרטיות (DPO): מי חייב, מי פטור, ואיך ממנים",
+  "h1": "ממונה הגנת פרטיות (DPO): מי חייב למנות, ומי יכול לשמש",
   "answer": "",
   "category": "פרטיות",
   "service_url": "landing-privacy.html",
@@ -29,7 +29,7 @@
    "article-cookie-banner.html"
   ],
   "published": "2026-06-06",
-  "modified": "2026-12-28"
+  "modified": "2026-12-31"
  },
  "article-cookie-banner": {
   "kind": "article",
@@ -45,7 +45,11 @@
    "article-dpo-obligation.html"
   ],
   "published": "2026-06-06",
-  "modified": "2026-12-28"
+  "modified": "2026-12-31",
+  "cta": [
+   "רוצים שאבדוק את האתר שלכם?",
+   "אפשר להתחיל ב<a href=\"landing-privacy.html\">בדיקת פרטיות לאתר</a>, או להתקשר ולכתוב בוואטסאפ."
+  ]
  },
  "article-tzavaah": {
   "kind": "article",

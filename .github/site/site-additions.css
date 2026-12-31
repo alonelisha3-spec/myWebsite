@@ -70,3 +70,7 @@ aside .box h3{font-size:24px}
 /* Alon, 29.12: hero photo a little smaller */
 .hero .ph{height:88%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%)}
 @media(max-width:860px){.hero .ph{height:auto;width:min(calc(100% + 48px),340px);margin:12px auto -30px}}
+.law-ref{border-inline-start:3px solid var(--n);background:#fff;padding:18px 20px;margin:22px 0;font-size:17px}.law-ref strong{display:block;margin-bottom:4px}
+aside li.sub a{padding-inline-start:18px;font-size:16px}aside li.sub a:before{content:"– ";color:var(--gd)}
+dt a.dtl{text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:5px}dt a.dtl:hover{color:var(--gd)}
+.top .row+.tf{margin-top:26px}.top .tf+.meta,.top .tf+.disc{margin-top:22px}
